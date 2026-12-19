@@ -193,7 +193,7 @@
         <div class="field"><span class="lbl">Orientation</span>
           <div class="seg full" data-seg="orientation"><button data-v="h">▭ Horizontal</button><button data-v="v">▯ Vertical</button></div></div>
         <div class="field"><span class="lbl">Layout</span>
-          <div class="seg full" data-seg="layout"><button data-v="classic">Classic</button><button data-v="band">Band (header + footer)</button></div></div>
+          <div class="seg full" data-seg="layout"><button data-v="classic">Classic</button><button data-v="band">Band</button><button data-v="split">Split</button><button data-v="frame">Frame</button></div></div>
         <div class="field"><span class="lbl">Corner radius</span>
           <div class="range-row"><input type="range" data-key="radius" data-num min="0" max="90" step="1"><output data-out="radius"></output></div></div>
         <div class="field"><span class="lbl">Lanyard hole</span>
@@ -547,7 +547,18 @@ const TEMPLATES = {
   event: { name: 'Event Pass', st: { layout: 'band', title: 'ALL ACCESS', org: 'SUMMER FEST 2026', greeting: 'guest', name: 'Nodira', footer: 'VIP', caption: '', idLabel: '#', idNum: '000127', backText: 'NO RE-ENTRY · KEEP VISIBLE', color: '#7B4DFF', color2: '#FF5FA2', bgType: 'holo', gradAngle: 120, titleFont: 'Bungee', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoFx: 'duotone', photoShape: 'circle', showStar: true, radius: 36 }, fields: [['event:', 'Summer Fest'], ['date:', '08.15.26'], ['access:', 'backstage · all zones']] },
   employee: { name: 'Employee', st: { layout: 'band', title: 'STAFF', org: 'NOVA STUDIO', greeting: 'team member', name: 'Jasur', footer: 'EMPLOYEE', caption: '', idLabel: 'emp. id ', idNum: 'NS-1042', backText: 'IF FOUND, PLEASE RETURN TO NOVA STUDIO', color: '#0E9F9A', color2: '#0A5F6B', bgType: 'gradient', gradAngle: 160, titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 30 }, fields: [['department:', 'Design'], ['position:', 'Art Director'], ['since:', '2021']] },
   gamer: { name: 'Gamer', st: { layout: 'classic', title: 'PLAYER ONE', greeting: 'gamertag', name: 'NightOwl', caption: 'LEVEL 99', idLabel: 'player id:', idNum: '0xA7F3', backText: 'GAME ON · NO RAGE QUIT', color: '#16161B', color2: '#39FF14', bgType: 'grid', textMode: 'custom', textColor: '#39FF14', titleFont: 'Bungee', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'duotone', showStar: true }, fields: [['main game:', 'Valorant'], ['rank:', 'Immortal III'], ['clan:', 'Owls']] },
-  retro: { name: 'Retro 90s', st: { layout: 'classic', title: 'RAD ID CARD', greeting: "what's up, i'm...", name: 'Lola', caption: 'TOTALLY 90s', idLabel: 'member #', idNum: '1996', backText: 'BE KIND · REWIND', color: '#FF6FB5', color2: '#FFD23F', bgType: 'dots', titleFont: 'Rubik Mono One', nameFont: 'Yellowtail', bodyFont: 'Special Elite', photoFx: 'halftone', photoShape: 'arch', showStar: true }, fields: [['birthday:', '04.01.96'], ['likes:', 'mixtapes, roller skates and neon'], ['valid:', 'forever']] }
+  retro: { name: 'Retro 90s', st: { layout: 'classic', title: 'RAD ID CARD', greeting: "what's up, i'm...", name: 'Lola', caption: 'TOTALLY 90s', idLabel: 'member #', idNum: '1996', backText: 'BE KIND · REWIND', color: '#FF6FB5', color2: '#FFD23F', bgType: 'dots', titleFont: 'Rubik Mono One', nameFont: 'Yellowtail', bodyFont: 'Special Elite', photoFx: 'halftone', photoShape: 'arch', showStar: true }, fields: [['birthday:', '04.01.96'], ['likes:', 'mixtapes, roller skates and neon'], ['valid:', 'forever']] },
+  creator: { name: 'Creator', st: { layout: 'split', title: 'CREATOR PASS', org: 'CONTENT STUDIO', greeting: 'hey, I make videos:', name: 'Sardor', footer: 'CREATOR', caption: 'VERIFIED', idLabel: '@', idNum: 'sardor.vfx', backText: 'FOLLOW · LIKE · SHARE', color: '#FF7A1A', color2: '#FF3D77', bgType: 'gradient', gradAngle: 135, titleFont: 'Bowlby One', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 40, showStar: true }, fields: [['platform:', 'YouTube & Instagram'], ['niche:', 'motion design & tech'], ['joined:', '2023']] },
+  minimal: { name: 'Minimal', st: { layout: 'split', title: 'IDENTITY', org: 'STUDIO MONO', greeting: 'name', name: 'Diyor', footer: 'ID CARD', caption: 'PORTRAIT', idLabel: 'NO. ', idNum: '0042', backText: 'LESS IS MORE · STUDIO MONO', color: '#EFE6D2', color2: '#C7BDA8', bgType: 'solid', titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 16, photoShape: 'rect', radius: 18 }, fields: [['role:', 'Product Designer'], ['city:', 'Tashkent'], ['email:', 'diyor@mono.uz']] },
+  backstage: { name: 'Backstage', st: { layout: 'frame', title: 'BACKSTAGE', org: 'WORLD TOUR · 2026', greeting: 'artist / crew', name: 'Kamola', footer: 'AAA PASS', caption: 'CHECKED IN', idLabel: 'PASS ', idNum: 'B-881', backText: 'ADMIT ONE · NON-TRANSFERABLE', color: '#14141A', color2: '#FFD23F', bgType: 'metal', gradAngle: 120, textMode: 'custom', textColor: '#FFD23F', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 24, photoShape: 'rounded', radius: 28 }, fields: [['venue:', 'Main Arena'], ['stage:', 'Alpha · VIP Deck'], ['valid:', '10.24.26']] },
+  cyber: { name: 'Cyberpunk', st: { layout: 'frame', title: 'NETRUN ID', org: 'SECTOR 07 · NEO CITY', greeting: 'alias', name: 'Kira-9', footer: 'CYBER', caption: 'BIOMETRIC', idLabel: 'HEX ', idNum: '9F-2077', backText: 'ENCRYPTED ACCESS CHIP', color: '#120F2D', color2: '#00F0FF', bgType: 'grid', textMode: 'custom', textColor: '#00F0FF', titleFont: 'Rubik Mono One', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'duotone', photoShape: 'rect', radius: 12, showStar: true }, fields: [['clearance:', 'Level 5 · Root'], ['division:', 'Synth Ops'], ['expires:', '2099.12']] },
+  cafe: { name: 'Cafe Club', st: { layout: 'frame', title: 'COFFEE CLUB', org: 'ROASTERY & BAKERY', greeting: 'member', name: 'Madina', footer: 'GOLD', caption: 'VIP MEMBER', idLabel: 'CARD ', idNum: '0319', backText: '10TH COFFEE ON THE HOUSE', color: '#4A2C20', color2: '#D9A773', bgType: 'solid', textMode: 'custom', textColor: '#F5E6D3', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Special Elite', photoShape: 'arch', radius: 36 }, fields: [['favorite:', 'Iced Oat Latte'], ['since:', 'Spring 2025'], ['branch:', 'Mirabad Ave']] },
+  fitness: { name: 'Fitness', st: { layout: 'split', title: 'GYM PASS', org: 'IRON CLUB 24/7', greeting: 'athlete', name: 'Bekzod', footer: 'MEMBER', caption: 'ACTIVE', idLabel: 'ID ', idNum: 'IC-508', backText: 'NO EXCUSES · TRAIN HARD', color: '#16161B', color2: '#272F1B', bgType: 'stripes', gradAngle: 120, textMode: 'custom', textColor: '#A6E22E', titleFont: 'Anton', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 22, photoShape: 'rect', radius: 22 }, fields: [['plan:', 'Pro Unlimited'], ['coach:', 'Timur A.'], ['valid:', '12.2026']] },
+  medical: { name: 'Medical', st: { layout: 'band', title: 'MEDICAL ID', org: 'CENTRAL CLINIC', greeting: 'specialist', name: 'Dr. Nilufar', footer: 'DOCTOR', caption: 'STAFF PHOTO', idLabel: 'MD ', idNum: '40291', backText: 'RETURN TO HOSPITAL RECEPTION IF FOUND', color: '#1976A5', color2: '#3AB0E2', bgType: 'gradient', gradAngle: 150, titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 26 }, fields: [['dept:', 'Cardiology'], ['shift:', '08:00 – 17:00'], ['blood:', 'O (I) Rh+']] },
+  cinema: { name: 'Film Crew', st: { layout: 'frame', title: 'FILM CREW', org: 'TASHKENT PICTURES', greeting: 'production', name: 'Otabek', footer: 'SET PASS', caption: 'UNIT A', idLabel: 'ROLL ', idNum: '014-B', backText: 'QUIET ON SET · ALL STAGES', color: '#6E1423', color2: '#E3B23C', bgType: 'solid', textMode: 'custom', textColor: '#F7E7CE', titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Special Elite', photoFx: 'bw', photoContrast: 26, photoShape: 'rect', radius: 20, showGrunge: true }, fields: [['role:', 'Director of Photography'], ['project:', 'Night Tram'], ['dates:', '09.01 – 10.15']] },
+  street: { name: 'Y2K Metal', st: { layout: 'classic', title: 'STREET ARCHIVE', greeting: 'aka...', name: 'Shox', caption: 'RAW SCAN', idLabel: 'ref:', idNum: 'Y2K-88', backText: 'CHROME EDITION · DO NOT COPY', color: '#BFC3C9', color2: '#E23B2E', bgType: 'metal', gradAngle: 130, titleFont: 'Rubik Mono One', nameFont: 'Permanent Marker', bodyFont: 'Courier Prime', photoFx: 'halftone', photoShape: 'rect', radius: 28, showStar: true, showGrunge: true }, fields: [['crew:', 'Tape Boys'], ['city:', 'Samarkand'], ['drop:', 'Vol. 04']] },
+  fanclub: { name: 'Fan Club', st: { layout: 'frame', title: 'FAN CLUB', org: 'OFFICIAL MEMBERSHIP', greeting: 'hi bestie!', name: 'Zarina', footer: 'STAR', caption: 'CUTE ID', idLabel: 'NO. ', idNum: '0707', backText: 'MADE WITH LOVE · OFFICIAL', color: '#B69CFF', color2: '#FF8AC6', bgType: 'holo', gradAngle: 115, titleFont: 'Bungee', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'circle', radius: 48, showStar: true }, fields: [['bias:', 'Main Vocal'], ['joined:', '2026'], ['zodiac:', 'Libra']] },
+  uzbek: { name: 'Uzbek Art', st: { layout: 'band', title: 'IJODKOR ID', org: "O'ZBEKISTON · TOSHKENT", greeting: 'ismim...', name: 'Shaxnoza', footer: "SAN'AT", caption: 'RASMIY', idLabel: 'ID ', idNum: 'UZ-2026', backText: "HUNARMANDLAR VA IJODKORLAR UCHUN", color: '#1E8A4C', color2: '#27A15E', bgType: 'dots', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Courier Prime', photoShape: 'arch', radius: 34, showStar: true }, fields: [['soha:', 'Grafika & Illyustratsiya'], ['shahar:', 'Toshkent'], ['yil:', '2026']] }
 };
 const FIELD_PRESETS = {
   custom: ['label:', 'value'], phone: ['phone:', '+998 90 123 45 67'], email: ['email:', 'hello@mail.com'], city: ['city:', 'Tashkent'],
@@ -1037,7 +1048,64 @@ const bodyFamily = () => `"${st.bodyFont}", "Courier New", monospace`;
 const titleFamily = () => `"${st.titleFont}", "Arial Black", sans-serif`;
 
 function getLayout() {
-  const v = st.orientation === 'v', band = st.layout === 'band';
+  const v = st.orientation === 'v', ly = st.layout;
+  if (ly === 'split' && !v) return {
+    sideBand: { x: 0, y: 0, w: 320, h: 640 },
+    photo: { x: 40, y: 92, w: 240, h: 280 }, star: { x: 268, y: 356, ro: 56, ri: 24 },
+    caption: { x: 160, y: 408, maxW: 240, size: 20, align: 'center', onBand: true },
+    id: { x: 160, y: 440, maxW: 240, size: 22, align: 'center', onBand: true },
+    footer: { x: 160, y: 582, maxW: 260, size: 46, align: 'center', onBand: true },
+    title: { x: 368, y: 126, maxW: 580, size: 74, align: 'left' },
+    org: { x: 370, y: 164, maxW: 580, size: 22, align: 'left' },
+    greeting: { x: 370, y: 222, maxW: 580, size: 26, align: 'left' },
+    name: { x: 370, y: 298, maxW: 580, size: 92, align: 'left' },
+    fields: { x: 370, top: 356, bottom: 582, maxW: 580, wrapW: 570, size: 28, align: 'left' },
+    logo: { x: 896, y: 100, size: 96 },
+    back: { sideBand: { x: 0, y: 0, w: 72, h: 640 }, text: { x: 120, y: 352, maxW: 820, size: 30, align: 'left' }, barcode: { x: 270, y: 466, w: 520, h: 92 } }
+  };
+  if (ly === 'split' && v) return {
+    sideBand: { x: 0, y: 0, w: 68, h: 1000 },
+    title: { x: 106, y: 140, maxW: 484, size: 68, align: 'left', lines: 2, lh: 66 },
+    org: { x: 108, y: 248, maxW: 480, size: 22, align: 'left' },
+    photo: { x: 108, y: 286, w: 300, h: 310 }, star: { x: 396, y: 564, ro: 62, ri: 26 },
+    caption: { x: 108, y: 632, maxW: 250, size: 20, align: 'left' },
+    id: { x: 590, y: 632, maxW: 240, size: 22, align: 'right' },
+    greeting: { x: 108, y: 690, maxW: 480, size: 26, align: 'left' },
+    name: { x: 108, y: 766, maxW: 480, size: 80, align: 'left' },
+    fields: { x: 108, top: 820, bottom: 928, maxW: 480, wrapW: 470, size: 25, align: 'left' },
+    footer: { x: 108, y: 970, maxW: 480, size: 34, align: 'left' },
+    logo: { x: 526, y: 340, size: 92 },
+    back: { sideBand: { x: 0, y: 0, w: 68, h: 1000 }, text: { x: 354, y: 620, maxW: 480, size: 28, align: 'center' }, barcode: { x: 108, y: 740, w: 480, h: 100 } }
+  };
+  if (ly === 'frame' && !v) return {
+    frame: { x: 28, y: 28, w: 944, h: 584 }, stubX: 652,
+    org: { x: 64, y: 104, maxW: 540, size: 22, align: 'left' },
+    title: { x: 62, y: 190, maxW: 550, size: 84, align: 'left' },
+    greeting: { x: 64, y: 248, maxW: 540, size: 27, align: 'left' },
+    name: { x: 68, y: 330, maxW: 540, size: 94, align: 'left' },
+    fields: { x: 64, top: 386, bottom: 576, maxW: 540, wrapW: 530, size: 28, align: 'left' },
+    photo: { x: 686, y: 100, w: 252, h: 252 }, star: { x: 690, y: 330, ro: 62, ri: 26 },
+    caption: { x: 812, y: 392, maxW: 250, size: 20, align: 'center' },
+    id: { x: 812, y: 426, maxW: 250, size: 22, align: 'center' },
+    footer: { x: 812, y: 556, maxW: 250, size: 54, align: 'center' },
+    logo: { x: 560, y: 104, size: 88 },
+    back: { frame: { x: 28, y: 28, w: 944, h: 584 }, text: { x: 500, y: 368, maxW: 780, size: 30, align: 'center' }, barcode: { x: 250, y: 460, w: 500, h: 92 } }
+  };
+  if (ly === 'frame' && v) return {
+    frame: { x: 26, y: 26, w: 588, h: 948 }, stubY: 664,
+    org: { x: 320, y: 112, maxW: 500, size: 20, align: 'center' },
+    title: { x: 320, y: 186, maxW: 520, size: 70, align: 'center', lines: 2, lh: 66 },
+    photo: { x: 180, y: 292, w: 280, h: 280 }, star: { x: 190, y: 552, ro: 72, ri: 30 },
+    caption: { x: 320, y: 608, maxW: 400, size: 20, align: 'center' },
+    id: { x: 320, y: 640, maxW: 400, size: 22, align: 'center' },
+    greeting: { x: 320, y: 710, maxW: 500, size: 24, align: 'center' },
+    name: { x: 320, y: 780, maxW: 500, size: 78, align: 'center' },
+    fields: { x: 320, top: 822, bottom: 902, maxW: 500, wrapW: 490, size: 23, align: 'center' },
+    footer: { x: 320, y: 952, maxW: 500, size: 42, align: 'center' },
+    logo: { x: 528, y: 108, size: 84 },
+    back: { frame: { x: 26, y: 26, w: 588, h: 948 }, text: { x: 320, y: 630, maxW: 500, size: 28, align: 'center' }, barcode: { x: 80, y: 740, w: 480, h: 100 } }
+  };
+  const band = ly === 'band';
   if (!band && !v) return {
     title: { x: 62, y: 168, maxW: 880, size: 96, align: 'left' },
     greeting: { x: 64, y: 210, maxW: 520, size: 32, align: 'left' },
@@ -1223,13 +1291,23 @@ function drawFields(ctx, box, color) {
   out.forEach(([l, y]) => fitDraw(ctx, l, box.x, box.top + y, box.maxW)); ctx.textAlign = 'left';
 }
 
+function drawFrame(ctx, fr, color, stubX, stubY) {
+  ctx.save(); ctx.strokeStyle = color; ctx.globalAlpha = .72; ctx.lineWidth = 4;
+  rr(ctx, fr.x, fr.y, fr.w, fr.h, Math.max(8, st.radius - 18)); ctx.stroke();
+  ctx.lineWidth = 2.5; ctx.setLineDash([12, 10]); ctx.globalAlpha = .5;
+  if (stubX) { ctx.beginPath(); ctx.moveTo(stubX, fr.y + 8); ctx.lineTo(stubX, fr.y + fr.h - 8); ctx.stroke(); }
+  if (stubY) { ctx.beginPath(); ctx.moveTo(fr.x + 8, stubY); ctx.lineTo(fr.x + fr.w - 8, stubY); ctx.stroke(); }
+  ctx.restore();
+}
 function paintFront(ctx, s, preview) {
   const L = getLayout(), tc = textColor(), bt = bandText(), fam = bodyFamily();
   const col = sp => sp && sp.onBand ? bt : tc;
   ctx.save(); cardPath(ctx); ctx.clip();
   paintBg(ctx);
+  if (L.sideBand) { ctx.fillStyle = bandColor(); ctx.fillRect(L.sideBand.x, L.sideBand.y, L.sideBand.w, L.sideBand.h); }
   if (L.band) { ctx.fillStyle = bandColor(); ctx.fillRect(0, L.band.y, W, L.band.h); }
   if (L.footBand) { ctx.fillStyle = bandColor(); ctx.fillRect(0, L.footBand.y, W, L.footBand.h); }
+  if (L.frame) drawFrame(ctx, L.frame, tc, L.stubX, L.stubY);
   if (st.grain) drawGrain(ctx);
   ctx.textBaseline = 'alphabetic';
   drawPhoto(ctx, L.photo, preview);
@@ -1251,7 +1329,9 @@ function paintBack(ctx, s) {
   ctx.save(); cardPath(ctx); ctx.clip();
   paintBg(ctx);
   if (st.showGrunge) drawGrunge(ctx, ink);
+  if (B.sideBand) { ctx.fillStyle = bandColor(); ctx.fillRect(B.sideBand.x, B.sideBand.y, B.sideBand.w, B.sideBand.h); }
   if (B.footBand) { ctx.fillStyle = bandColor(); ctx.fillRect(0, B.footBand.y, W, B.footBand.h); }
+  if (B.frame) drawFrame(ctx, B.frame, tc);
   if (st.grain) drawGrain(ctx);
   ctx.textBaseline = 'alphabetic';
   txt(ctx, B.text, st.backText, B.text.onBand ? bandText() : tc, `${B.text.size}px ${fam}`);
