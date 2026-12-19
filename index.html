@@ -72,6 +72,10 @@
   .seg button.active{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
   .tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .tpl-cats{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+  .tpl-cats button{border:1px solid #e4e2dc;background:#faf9f6;color:#555;border-radius:99px;padding:5px 10px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s}
+  .tpl-cats button:hover{border-color:#111;color:#111}
+  .tpl-cats button.active{background:#111;color:#fff;border-color:#111}
   .tpl{border:1.5px solid #ecebe6;background:#faf9f6;border-radius:12px;padding:6px 6px 8px;cursor:pointer;text-align:left}
   .tpl:hover{border-color:#111}
   .tpl img{width:100%;display:block;aspect-ratio:1000/640;object-fit:contain}
@@ -186,6 +190,12 @@
       <!-- ================= DESIGN ================= -->
       <section class="pane active" data-pane="design">
         <h3>Templates</h3>
+        <div class="tpl-cats" id="tplCats">
+          <button class="active" data-cat="all">All (38)</button>
+          <button data-cat="modern">Modern (18)</button>
+          <button data-cat="uzbek">Uzbek Art (8)</button>
+          <button data-cat="history">History (12)</button>
+        </div>
         <div class="tpl-grid" id="tplGrid"></div>
         <p class="hint">Templates replace the texts, colors and fonts. Your photo and stickers stay. <kbd>Ctrl</kbd>+<kbd>Z</kbd> to undo.</p>
 
@@ -202,7 +212,7 @@
         <h3>Background</h3>
         <div class="seg wrap" data-seg="bgType">
           <button data-v="solid">Solid</button><button data-v="gradient">Gradient</button><button data-v="stripes">Stripes</button><button data-v="dots">Dots</button><button data-v="grid">Grid</button><button data-v="holo">Holo</button><button data-v="metal">Metal</button>
-          <button data-v="ikat">Ikat</button><button data-v="girih">Girih</button><button data-v="suzani">Suzani</button><button data-v="rishtan">Rishtan</button><button data-v="doppi">Doppi</button>
+          <button data-v="ikat">Ikat</button><button data-v="ikatBlue">Blue Ikat</button><button data-v="girih">Girih</button><button data-v="ornament">Ornament</button><button data-v="suzani">Suzani</button><button data-v="rishtan">Rishtan</button><button data-v="paisley">Paisley</button><button data-v="doppi">Doppi</button><button data-v="islimi">Islim</button><button data-v="astro">Astro</button>
         </div>
         <span class="lbl" style="margin-top:14px">Main color</span>
         <div class="swatches" id="swatches"></div>
@@ -236,6 +246,26 @@
           <select data-key="bodyFont"><option>Courier Prime</option><option>Space Mono</option><option>Special Elite</option></select></div>
 
         <h3>Details</h3>
+        <div class="field"><span class="lbl">Decorative emblem</span>
+          <select data-key="motif">
+            <option value="none">None</option>
+            <option value="temur">Amir Temur (horseback &amp; moon)</option>
+            <option value="dome">Samarkand dome</option>
+            <option value="minaret">Minorai Kalon (minaret)</option>
+            <option value="arch">Majolica portal arch</option>
+            <option value="humo">Humo bird</option>
+            <option value="astrolabe">Ulug'bek astrolabe</option>
+            <option value="book">Navoiy Xamsa &amp; qalam</option>
+            <option value="compass">Al-Xorazmiy compass</option>
+            <option value="globe">Beruniy globe</option>
+            <option value="herb">Ibn Sino pomegranate seal</option>
+            <option value="crown">Royal crown &amp; sabers</option>
+            <option value="choynak">Choynak &amp; piyola</option>
+            <option value="palov">Osh / Palov lyagan</option>
+            <option value="doppi4">Chust 4-Bodom cluster</option>
+            <option value="paisley">Cobalt Bodom paisley</option>
+            <option value="paxta">Paxta (cotton boll)</option>
+          </select></div>
         <label class="check"><input type="checkbox" data-key="showStar"> Star burst next to photo</label>
         <label class="check"><input type="checkbox" data-key="grain"> Printed grain texture</label>
 
@@ -339,7 +369,7 @@
           <div>
             <div class="g2">
               <div><span class="mini">Shape</span><select data-mk="shape"><option value="circle">Circle</option><option value="burst">Burst</option><option value="star">Star</option><option value="heart">Heart</option><option value="square">Square</option><option value="ribbon">Ribbon</option><option value="label">Label</option></select></div>
-              <div><span class="mini">Icon</span><select data-mk="icon"><option value="none">None</option><option value="star">★ Star</option><option value="heart">♥ Heart</option><option value="bolt">⚡ Bolt</option><option value="smile">☺ Smile</option><option value="flower">✿ Flower</option><option value="sparkle">✦ Sparkle</option><option value="check">✓ Check</option><option value="crown">♛ Crown</option><option value="dome">🕌 Dome</option><option value="clover">☘ Clover</option></select></div>
+              <div><span class="mini">Icon</span><select data-mk="icon"><option value="none">None</option><option value="star">★ Star</option><option value="heart">♥ Heart</option><option value="bolt">⚡ Bolt</option><option value="smile">☺ Smile</option><option value="flower">✿ Flower</option><option value="sparkle">✦ Sparkle</option><option value="check">✓ Check</option><option value="crown">♛ Crown</option><option value="dome">🕌 Dome</option><option value="clover">☘ Clover</option><option value="humo">Humo</option><option value="minaret">Minaret</option><option value="astrolabe">Astrolabe</option><option value="choynak">Choynak</option><option value="bodom">Bodom</option><option value="book">Book</option><option value="paxta">Paxta</option><option value="crescent">Crescent</option></select></div>
             </div>
             <div style="margin-bottom:6px"><span class="mini">Main text</span><input type="text" data-mk="text1" maxlength="16"></div>
             <div class="g2">
@@ -515,7 +545,7 @@ const DEFAULTS = {
   title: 'PORTFOLIO ID CARD', greeting: 'hello my name is...', name: 'Frank', org: '', footer: '',
   caption: 'FRONTAL VIEW', idLabel: 'id number:', idNum: '772211',
   backText: 'NON-TRANSFERABLE', barcode: '0 35545 62336 78 1', showBarcode: true, showGrunge: true, grungeSeed: 42,
-  showStar: true, grain: true,
+  showStar: true, grain: true, motif: 'none',
   bgType: 'solid', color: '#3B4FC4', color2: '#FF6FB5', gradAngle: 135,
   textMode: 'auto', textColor: '#ffffff', titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Courier Prime',
   photoFx: 'bw', photoBright: 0, photoContrast: 12, photoShape: 'rect', photoZoom: 1, photoX: 0, photoY: 0,
@@ -540,32 +570,48 @@ const PRESETS = [
   ['Sunflower', '#FFD23F'], ['Lime', '#A6E22E'], ['Cream', '#EFE6D2'], ['Navy', '#1C2B5A'],
   ['Silver', '#BFC3C9'], ['Lilac', '#B69CFF']
 ];
-const TEMPLATE_BASE = { org: '', footer: '', caption: '', greeting: '', textMode: 'auto', textColor: '#ffffff', bgType: 'solid', showStar: false, showGrunge: false, photoFx: 'none', photoShape: 'rect', layout: 'classic', gradAngle: 135, photoBright: 0, photoContrast: 10, radius: 44 };
+const TEMPLATE_BASE = { org: '', footer: '', caption: '', greeting: '', textMode: 'auto', textColor: '#ffffff', bgType: 'solid', showStar: false, showGrunge: false, motif: 'none', photoFx: 'none', photoShape: 'rect', layout: 'classic', gradAngle: 135, photoBright: 0, photoContrast: 10, radius: 44 };
 const TEMPLATES = {
-  portfolio: { name: 'Portfolio', st: { layout: 'classic', title: 'PORTFOLIO ID CARD', greeting: 'hello my name is...', name: 'Frank', caption: 'FRONTAL VIEW', idLabel: 'id number:', idNum: '772211', backText: 'NON-TRANSFERABLE', color: '#3B4FC4', color2: '#FF6FB5', bgType: 'solid', titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 12, showStar: true, showGrunge: true }, fields: DEFAULT_FIELDS },
-  student: { name: 'Student ID', st: { layout: 'band', title: 'STUDENT ID', org: 'CITY ART UNIVERSITY', greeting: 'student', name: 'Malika', footer: 'STUDENT', caption: 'PHOTO', idLabel: 'ID ', idNum: '2026-0417', backText: 'PROPERTY OF CITY ART UNIVERSITY', color: '#1C2B5A', color2: '#2E4A9E', bgType: 'grid', titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 30 }, fields: [['faculty:', 'Graphic Design'], ['course:', '2nd year'], ['valid until:', '06.2027']] },
-  press: { name: 'Press', st: { layout: 'band', title: 'PRESS', org: 'DAILY NEWS', greeting: 'reporter', name: 'Aziz', footer: 'MEDIA', caption: 'ACCREDITED', idLabel: 'No. ', idNum: 'PR-0921', backText: 'PRESS — PLEASE ALLOW ACCESS', color: '#E23B2E', color2: '#B3241A', bgType: 'stripes', gradAngle: 45, titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 20, showGrunge: true }, fields: [['outlet:', 'Daily News'], ['role:', 'photojournalist'], ['valid:', '12.2027']] },
-  event: { name: 'Event Pass', st: { layout: 'band', title: 'ALL ACCESS', org: 'SUMMER FEST 2026', greeting: 'guest', name: 'Nodira', footer: 'VIP', caption: '', idLabel: '#', idNum: '000127', backText: 'NO RE-ENTRY · KEEP VISIBLE', color: '#7B4DFF', color2: '#FF5FA2', bgType: 'holo', gradAngle: 120, titleFont: 'Bungee', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoFx: 'duotone', photoShape: 'circle', showStar: true, radius: 36 }, fields: [['event:', 'Summer Fest'], ['date:', '08.15.26'], ['access:', 'backstage · all zones']] },
-  employee: { name: 'Employee', st: { layout: 'band', title: 'STAFF', org: 'NOVA STUDIO', greeting: 'team member', name: 'Jasur', footer: 'EMPLOYEE', caption: '', idLabel: 'emp. id ', idNum: 'NS-1042', backText: 'IF FOUND, PLEASE RETURN TO NOVA STUDIO', color: '#0E9F9A', color2: '#0A5F6B', bgType: 'gradient', gradAngle: 160, titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 30 }, fields: [['department:', 'Design'], ['position:', 'Art Director'], ['since:', '2021']] },
-  gamer: { name: 'Gamer', st: { layout: 'classic', title: 'PLAYER ONE', greeting: 'gamertag', name: 'NightOwl', caption: 'LEVEL 99', idLabel: 'player id:', idNum: '0xA7F3', backText: 'GAME ON · NO RAGE QUIT', color: '#16161B', color2: '#39FF14', bgType: 'grid', textMode: 'custom', textColor: '#39FF14', titleFont: 'Bungee', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'duotone', showStar: true }, fields: [['main game:', 'Valorant'], ['rank:', 'Immortal III'], ['clan:', 'Owls']] },
-  retro: { name: 'Retro 90s', st: { layout: 'classic', title: 'RAD ID CARD', greeting: "what's up, i'm...", name: 'Lola', caption: 'TOTALLY 90s', idLabel: 'member #', idNum: '1996', backText: 'BE KIND · REWIND', color: '#FF6FB5', color2: '#FFD23F', bgType: 'dots', titleFont: 'Rubik Mono One', nameFont: 'Yellowtail', bodyFont: 'Special Elite', photoFx: 'halftone', photoShape: 'arch', showStar: true }, fields: [['birthday:', '04.01.96'], ['likes:', 'mixtapes, roller skates and neon'], ['valid:', 'forever']] },
-  creator: { name: 'Creator', st: { layout: 'split', title: 'CREATOR PASS', org: 'CONTENT STUDIO', greeting: 'hey, I make videos:', name: 'Sardor', footer: 'CREATOR', caption: 'VERIFIED', idLabel: '@', idNum: 'sardor.vfx', backText: 'FOLLOW · LIKE · SHARE', color: '#FF7A1A', color2: '#FF3D77', bgType: 'gradient', gradAngle: 135, titleFont: 'Bowlby One', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 40, showStar: true }, fields: [['platform:', 'YouTube & Instagram'], ['niche:', 'motion design & tech'], ['joined:', '2023']] },
-  minimal: { name: 'Minimal', st: { layout: 'split', title: 'IDENTITY', org: 'STUDIO MONO', greeting: 'name', name: 'Diyor', footer: 'ID CARD', caption: 'PORTRAIT', idLabel: 'NO. ', idNum: '0042', backText: 'LESS IS MORE · STUDIO MONO', color: '#EFE6D2', color2: '#C7BDA8', bgType: 'solid', titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 16, photoShape: 'rect', radius: 18 }, fields: [['role:', 'Product Designer'], ['city:', 'Tashkent'], ['email:', 'diyor@mono.uz']] },
-  backstage: { name: 'Backstage', st: { layout: 'frame', title: 'BACKSTAGE', org: 'WORLD TOUR · 2026', greeting: 'artist / crew', name: 'Kamola', footer: 'AAA PASS', caption: 'CHECKED IN', idLabel: 'PASS ', idNum: 'B-881', backText: 'ADMIT ONE · NON-TRANSFERABLE', color: '#14141A', color2: '#FFD23F', bgType: 'metal', gradAngle: 120, textMode: 'custom', textColor: '#FFD23F', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 24, photoShape: 'rounded', radius: 28 }, fields: [['venue:', 'Main Arena'], ['stage:', 'Alpha · VIP Deck'], ['valid:', '10.24.26']] },
-  cyber: { name: 'Cyberpunk', st: { layout: 'frame', title: 'NETRUN ID', org: 'SECTOR 07 · NEO CITY', greeting: 'alias', name: 'Kira-9', footer: 'CYBER', caption: 'BIOMETRIC', idLabel: 'HEX ', idNum: '9F-2077', backText: 'ENCRYPTED ACCESS CHIP', color: '#120F2D', color2: '#00F0FF', bgType: 'grid', textMode: 'custom', textColor: '#00F0FF', titleFont: 'Rubik Mono One', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'duotone', photoShape: 'rect', radius: 12, showStar: true }, fields: [['clearance:', 'Level 5 · Root'], ['division:', 'Synth Ops'], ['expires:', '2099.12']] },
-  cafe: { name: 'Cafe Club', st: { layout: 'frame', title: 'COFFEE CLUB', org: 'ROASTERY & BAKERY', greeting: 'member', name: 'Madina', footer: 'GOLD', caption: 'VIP MEMBER', idLabel: 'CARD ', idNum: '0319', backText: '10TH COFFEE ON THE HOUSE', color: '#4A2C20', color2: '#D9A773', bgType: 'solid', textMode: 'custom', textColor: '#F5E6D3', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Special Elite', photoShape: 'arch', radius: 36 }, fields: [['favorite:', 'Iced Oat Latte'], ['since:', 'Spring 2025'], ['branch:', 'Mirabad Ave']] },
-  fitness: { name: 'Fitness', st: { layout: 'split', title: 'GYM PASS', org: 'IRON CLUB 24/7', greeting: 'athlete', name: 'Bekzod', footer: 'MEMBER', caption: 'ACTIVE', idLabel: 'ID ', idNum: 'IC-508', backText: 'NO EXCUSES · TRAIN HARD', color: '#16161B', color2: '#272F1B', bgType: 'stripes', gradAngle: 120, textMode: 'custom', textColor: '#A6E22E', titleFont: 'Anton', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 22, photoShape: 'rect', radius: 22 }, fields: [['plan:', 'Pro Unlimited'], ['coach:', 'Timur A.'], ['valid:', '12.2026']] },
-  medical: { name: 'Medical', st: { layout: 'band', title: 'MEDICAL ID', org: 'CENTRAL CLINIC', greeting: 'specialist', name: 'Dr. Nilufar', footer: 'DOCTOR', caption: 'STAFF PHOTO', idLabel: 'MD ', idNum: '40291', backText: 'RETURN TO HOSPITAL RECEPTION IF FOUND', color: '#1976A5', color2: '#3AB0E2', bgType: 'gradient', gradAngle: 150, titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 26 }, fields: [['dept:', 'Cardiology'], ['shift:', '08:00 – 17:00'], ['blood:', 'O (I) Rh+']] },
-  cinema: { name: 'Film Crew', st: { layout: 'frame', title: 'FILM CREW', org: 'TASHKENT PICTURES', greeting: 'production', name: 'Otabek', footer: 'SET PASS', caption: 'UNIT A', idLabel: 'ROLL ', idNum: '014-B', backText: 'QUIET ON SET · ALL STAGES', color: '#6E1423', color2: '#E3B23C', bgType: 'solid', textMode: 'custom', textColor: '#F7E7CE', titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Special Elite', photoFx: 'bw', photoContrast: 26, photoShape: 'rect', radius: 20, showGrunge: true }, fields: [['role:', 'Director of Photography'], ['project:', 'Night Tram'], ['dates:', '09.01 – 10.15']] },
-  street: { name: 'Y2K Metal', st: { layout: 'classic', title: 'STREET ARCHIVE', greeting: 'aka...', name: 'Shox', caption: 'RAW SCAN', idLabel: 'ref:', idNum: 'Y2K-88', backText: 'CHROME EDITION · DO NOT COPY', color: '#BFC3C9', color2: '#E23B2E', bgType: 'metal', gradAngle: 130, titleFont: 'Rubik Mono One', nameFont: 'Permanent Marker', bodyFont: 'Courier Prime', photoFx: 'halftone', photoShape: 'rect', radius: 28, showStar: true, showGrunge: true }, fields: [['crew:', 'Tape Boys'], ['city:', 'Samarkand'], ['drop:', 'Vol. 04']] },
-  fanclub: { name: 'Fan Club', st: { layout: 'frame', title: 'FAN CLUB', org: 'OFFICIAL MEMBERSHIP', greeting: 'hi bestie!', name: 'Zarina', footer: 'STAR', caption: 'CUTE ID', idLabel: 'NO. ', idNum: '0707', backText: 'MADE WITH LOVE · OFFICIAL', color: '#B69CFF', color2: '#FF8AC6', bgType: 'holo', gradAngle: 115, titleFont: 'Bungee', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'circle', radius: 48, showStar: true }, fields: [['bias:', 'Main Vocal'], ['joined:', '2026'], ['zodiac:', 'Libra']] },
-  uzbek: { name: 'Uzbek Art', st: { layout: 'band', title: 'IJODKOR ID', org: "O'ZBEKISTON · TOSHKENT", greeting: 'ismim...', name: 'Shaxnoza', footer: "SAN'AT", caption: 'RASMIY', idLabel: 'ID ', idNum: 'UZ-2026', backText: "HUNARMANDLAR VA IJODKORLAR UCHUN", color: '#1E8A4C', color2: '#27A15E', bgType: 'dots', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Courier Prime', photoShape: 'arch', radius: 34, showStar: true }, fields: [['soha:', 'Grafika & Illyustratsiya'], ['shahar:', 'Toshkent'], ['yil:', '2026']] },
-  samarkand: { name: 'Samarkand', st: { layout: 'frame', title: 'SAMARKAND', org: 'REGISTON · MOZAIKA', greeting: 'sayohatchi / ijodkor', name: 'Amirbek', footer: 'REGISTON', caption: 'TILLA-KORI', idLabel: 'ID ', idNum: 'SM-1420', backText: 'SHARQ GAVHARI · SAMARQAND', color: '#12263F', color2: '#48CAE4', bgType: 'girih', textMode: 'custom', textColor: '#F5E3B3', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'ogee', radius: 26 }, fields: [['shahar:', 'Samarqand'], ['kasb:', "Me'mor & Dizayner"], ['yil:', '2026']] },
-  adras: { name: 'Xon-Atlas', st: { layout: 'split', title: 'XON-ATLAS', org: "MARG'ILON · IPAK", greeting: 'ismim...', name: 'Zulfiya', footer: 'ADRAS', caption: 'ABRBANDI', idLabel: 'NO. ', idNum: 'AD-0407', backText: "O'ZBEK MILLIY IPAK MATOSI", color: '#8E1E2C', color2: '#E9C46A', bgType: 'ikat', textMode: 'custom', textColor: '#FFF7E8', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 32 }, fields: [['hudud:', "Farg'ona · Marg'ilon"], ['soha:', 'Liboslar Dizayneri'], ['kolleksiya:', 'Bahor 2026']] },
-  suzani: { name: 'Suzani', st: { layout: 'band', title: 'SUZANI ART', org: 'BUXORO · KASHTA', greeting: 'ustoz / hunarmand', name: 'Gulnora', footer: 'ANOR', caption: "QO'L ISHI", idLabel: 'SZ ', idNum: '1988-09', backText: 'BUXORO ANOR VA LOLA NAQSHLARI', color: '#7D1D2B', color2: '#E9B44C', bgType: 'suzani', textMode: 'custom', textColor: '#FDF3E1', titleFont: 'Bowlby One', nameFont: 'Caveat Brush', bodyFont: 'Special Elite', photoShape: 'ogee', radius: 34 }, fields: [['maktab:', 'Buxoro · Nurota'], ['naqsh:', 'Anor, lola, oftob'], ['yil:', '2026']] },
-  rishtan: { name: 'Rishtan', st: { layout: 'frame', title: 'RISHTAN', org: "FARG'ONA · KULOLCHILIK", greeting: 'usta kulol', name: 'Kamoliddin', footer: 'ISHKOR', caption: 'LYAGAN', idLabel: 'RS ', idNum: '2026-18', backText: 'ISHKOR SIRLI SOPOL SANATI', color: '#133C63', color2: '#2EC4B6', bgType: 'rishtan', textMode: 'custom', textColor: '#F4FBFC', titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'circle', radius: 34 }, fields: [['ustaxona:', 'Rishton Kulollari'], ['texnika:', 'Ishkor · Kobalt'], ['tajriba:', '12 yil']] },
-  chust: { name: "Chust Do'ppi", st: { layout: 'split', title: "CHUST DO'PPI", org: 'NAMANGAN · MEROS', greeting: 'ismim...', name: 'Boburjon', footer: 'BODOM', caption: 'QALAMPIR', idLabel: 'CH ', idNum: '0016', backText: "16 MEHROB · QORA VA OQ IPAK", color: '#121216', color2: '#F8F8F8', bgType: 'doppi', textMode: 'custom', textColor: '#FFFFFF', titleFont: 'Anton', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 18, photoShape: 'ogee', radius: 22 }, fields: [['viloyat:', 'Namangan · Chust'], ['naqsh:', 'Bodom & qalampir'], ['ramz:', 'Poklik va himoya']] },
-  bukhara: { name: 'Buxoro', st: { layout: 'frame', title: 'BUXORO', org: 'POI KALON · TERRACOTTA', greeting: 'ijodkor', name: 'Sevara', footer: 'GOLD', caption: 'SILK ROAD', idLabel: 'BX ', idNum: '0711', backText: 'QADIMIY BUXORO · IPAK YO‘LI', color: '#A34828', color2: '#F2C97D', bgType: 'girih', textMode: 'custom', textColor: '#FFF4DE', titleFont: 'Rubik Mono One', nameFont: 'Mr Dafoe', bodyFont: 'Special Elite', photoShape: 'arch', radius: 28 }, fields: [['shahar:', 'Buxoro'], ['uslub:', "Banna'i · Terracotta"], ['yil:', '2026']] }
+  portfolio: { name: 'Portfolio', cat: 'modern', st: { layout: 'classic', title: 'PORTFOLIO ID CARD', greeting: 'hello my name is...', name: 'Frank', caption: 'FRONTAL VIEW', idLabel: 'id number:', idNum: '772211', backText: 'NON-TRANSFERABLE', color: '#3B4FC4', color2: '#FF6FB5', bgType: 'solid', titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 12, showStar: true, showGrunge: true }, fields: DEFAULT_FIELDS },
+  student: { name: 'Student ID', cat: 'modern', st: { layout: 'band', title: 'STUDENT ID', org: 'CITY ART UNIVERSITY', greeting: 'student', name: 'Malika', footer: 'STUDENT', caption: 'PHOTO', idLabel: 'ID ', idNum: '2026-0417', backText: 'PROPERTY OF CITY ART UNIVERSITY', color: '#1C2B5A', color2: '#2E4A9E', bgType: 'grid', titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 30 }, fields: [['faculty:', 'Graphic Design'], ['course:', '2nd year'], ['valid until:', '06.2027']] },
+  press: { name: 'Press', cat: 'modern', st: { layout: 'band', title: 'PRESS', org: 'DAILY NEWS', greeting: 'reporter', name: 'Aziz', footer: 'MEDIA', caption: 'ACCREDITED', idLabel: 'No. ', idNum: 'PR-0921', backText: 'PRESS — PLEASE ALLOW ACCESS', color: '#E23B2E', color2: '#B3241A', bgType: 'stripes', gradAngle: 45, titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 20, showGrunge: true }, fields: [['outlet:', 'Daily News'], ['role:', 'photojournalist'], ['valid:', '12.2027']] },
+  event: { name: 'Event Pass', cat: 'modern', st: { layout: 'band', title: 'ALL ACCESS', org: 'SUMMER FEST 2026', greeting: 'guest', name: 'Nodira', footer: 'VIP', caption: '', idLabel: '#', idNum: '000127', backText: 'NO RE-ENTRY · KEEP VISIBLE', color: '#7B4DFF', color2: '#FF5FA2', bgType: 'holo', gradAngle: 120, titleFont: 'Bungee', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoFx: 'duotone', photoShape: 'circle', showStar: true, radius: 36 }, fields: [['event:', 'Summer Fest'], ['date:', '08.15.26'], ['access:', 'backstage · all zones']] },
+  employee: { name: 'Employee', cat: 'modern', st: { layout: 'band', title: 'STAFF', org: 'NOVA STUDIO', greeting: 'team member', name: 'Jasur', footer: 'EMPLOYEE', caption: '', idLabel: 'emp. id ', idNum: 'NS-1042', backText: 'IF FOUND, PLEASE RETURN TO NOVA STUDIO', color: '#0E9F9A', color2: '#0A5F6B', bgType: 'gradient', gradAngle: 160, titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 30 }, fields: [['department:', 'Design'], ['position:', 'Art Director'], ['since:', '2021']] },
+  gamer: { name: 'Gamer', cat: 'modern', st: { layout: 'classic', title: 'PLAYER ONE', greeting: 'gamertag', name: 'NightOwl', caption: 'LEVEL 99', idLabel: 'player id:', idNum: '0xA7F3', backText: 'GAME ON · NO RAGE QUIT', color: '#16161B', color2: '#39FF14', bgType: 'grid', textMode: 'custom', textColor: '#39FF14', titleFont: 'Bungee', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'duotone', showStar: true }, fields: [['main game:', 'Valorant'], ['rank:', 'Immortal III'], ['clan:', 'Owls']] },
+  retro: { name: 'Retro 90s', cat: 'modern', st: { layout: 'classic', title: 'RAD ID CARD', greeting: "what's up, i'm...", name: 'Lola', caption: 'TOTALLY 90s', idLabel: 'member #', idNum: '1996', backText: 'BE KIND · REWIND', color: '#FF6FB5', color2: '#FFD23F', bgType: 'dots', titleFont: 'Rubik Mono One', nameFont: 'Yellowtail', bodyFont: 'Special Elite', photoFx: 'halftone', photoShape: 'arch', showStar: true }, fields: [['birthday:', '04.01.96'], ['likes:', 'mixtapes, roller skates and neon'], ['valid:', 'forever']] },
+  creator: { name: 'Creator', cat: 'modern', st: { layout: 'split', title: 'CREATOR PASS', org: 'CONTENT STUDIO', greeting: 'hey, I make videos:', name: 'Sardor', footer: 'CREATOR', caption: 'VERIFIED', idLabel: '@', idNum: 'sardor.vfx', backText: 'FOLLOW · LIKE · SHARE', color: '#FF7A1A', color2: '#FF3D77', bgType: 'gradient', gradAngle: 135, titleFont: 'Bowlby One', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 40, showStar: true }, fields: [['platform:', 'YouTube & Instagram'], ['niche:', 'motion design & tech'], ['joined:', '2023']] },
+  minimal: { name: 'Minimal', cat: 'modern', st: { layout: 'split', title: 'IDENTITY', org: 'STUDIO MONO', greeting: 'name', name: 'Diyor', footer: 'ID CARD', caption: 'PORTRAIT', idLabel: 'NO. ', idNum: '0042', backText: 'LESS IS MORE · STUDIO MONO', color: '#EFE6D2', color2: '#C7BDA8', bgType: 'solid', titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 16, photoShape: 'rect', radius: 18 }, fields: [['role:', 'Product Designer'], ['city:', 'Tashkent'], ['email:', 'diyor@mono.uz']] },
+  backstage: { name: 'Backstage', cat: 'modern', st: { layout: 'frame', title: 'BACKSTAGE', org: 'WORLD TOUR · 2026', greeting: 'artist / crew', name: 'Kamola', footer: 'AAA PASS', caption: 'CHECKED IN', idLabel: 'PASS ', idNum: 'B-881', backText: 'ADMIT ONE · NON-TRANSFERABLE', color: '#14141A', color2: '#FFD23F', bgType: 'metal', gradAngle: 120, textMode: 'custom', textColor: '#FFD23F', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 24, photoShape: 'rounded', radius: 28 }, fields: [['venue:', 'Main Arena'], ['stage:', 'Alpha · VIP Deck'], ['valid:', '10.24.26']] },
+  cyber: { name: 'Cyberpunk', cat: 'modern', st: { layout: 'frame', title: 'NETRUN ID', org: 'SECTOR 07 · NEO CITY', greeting: 'alias', name: 'Kira-9', footer: 'CYBER', caption: 'BIOMETRIC', idLabel: 'HEX ', idNum: '9F-2077', backText: 'ENCRYPTED ACCESS CHIP', color: '#120F2D', color2: '#00F0FF', bgType: 'grid', textMode: 'custom', textColor: '#00F0FF', titleFont: 'Rubik Mono One', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'duotone', photoShape: 'rect', radius: 12, showStar: true }, fields: [['clearance:', 'Level 5 · Root'], ['division:', 'Synth Ops'], ['expires:', '2099.12']] },
+  cafe: { name: 'Cafe Club', cat: 'modern', st: { layout: 'frame', title: 'COFFEE CLUB', org: 'ROASTERY & BAKERY', greeting: 'member', name: 'Madina', footer: 'GOLD', caption: 'VIP MEMBER', idLabel: 'CARD ', idNum: '0319', backText: '10TH COFFEE ON THE HOUSE', color: '#4A2C20', color2: '#D9A773', bgType: 'solid', textMode: 'custom', textColor: '#F5E6D3', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Special Elite', photoShape: 'arch', radius: 36 }, fields: [['favorite:', 'Iced Oat Latte'], ['since:', 'Spring 2025'], ['branch:', 'Mirabad Ave']] },
+  fitness: { name: 'Fitness', cat: 'modern', st: { layout: 'split', title: 'GYM PASS', org: 'IRON CLUB 24/7', greeting: 'athlete', name: 'Bekzod', footer: 'MEMBER', caption: 'ACTIVE', idLabel: 'ID ', idNum: 'IC-508', backText: 'NO EXCUSES · TRAIN HARD', color: '#16161B', color2: '#272F1B', bgType: 'stripes', gradAngle: 120, textMode: 'custom', textColor: '#A6E22E', titleFont: 'Anton', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 22, photoShape: 'rect', radius: 22 }, fields: [['plan:', 'Pro Unlimited'], ['coach:', 'Timur A.'], ['valid:', '12.2026']] },
+  medical: { name: 'Medical', cat: 'modern', st: { layout: 'band', title: 'MEDICAL ID', org: 'CENTRAL CLINIC', greeting: 'specialist', name: 'Dr. Nilufar', footer: 'DOCTOR', caption: 'STAFF PHOTO', idLabel: 'MD ', idNum: '40291', backText: 'RETURN TO HOSPITAL RECEPTION IF FOUND', color: '#1976A5', color2: '#3AB0E2', bgType: 'gradient', gradAngle: 150, titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 26 }, fields: [['dept:', 'Cardiology'], ['shift:', '08:00 – 17:00'], ['blood:', 'O (I) Rh+']] },
+  cinema: { name: 'Film Crew', cat: 'modern', st: { layout: 'frame', title: 'FILM CREW', org: 'TASHKENT PICTURES', greeting: 'production', name: 'Otabek', footer: 'SET PASS', caption: 'UNIT A', idLabel: 'ROLL ', idNum: '014-B', backText: 'QUIET ON SET · ALL STAGES', color: '#6E1423', color2: '#E3B23C', bgType: 'solid', textMode: 'custom', textColor: '#F7E7CE', titleFont: 'Anton', nameFont: 'Caveat Brush', bodyFont: 'Special Elite', photoFx: 'bw', photoContrast: 26, photoShape: 'rect', radius: 20, showGrunge: true }, fields: [['role:', 'Director of Photography'], ['project:', 'Night Tram'], ['dates:', '09.01 – 10.15']] },
+  street: { name: 'Y2K Metal', cat: 'modern', st: { layout: 'classic', title: 'STREET ARCHIVE', greeting: 'aka...', name: 'Shox', caption: 'RAW SCAN', idLabel: 'ref:', idNum: 'Y2K-88', backText: 'CHROME EDITION · DO NOT COPY', color: '#BFC3C9', color2: '#E23B2E', bgType: 'metal', gradAngle: 130, titleFont: 'Rubik Mono One', nameFont: 'Permanent Marker', bodyFont: 'Courier Prime', photoFx: 'halftone', photoShape: 'rect', radius: 28, showStar: true, showGrunge: true }, fields: [['crew:', 'Tape Boys'], ['city:', 'Samarkand'], ['drop:', 'Vol. 04']] },
+  fanclub: { name: 'Fan Club', cat: 'modern', st: { layout: 'frame', title: 'FAN CLUB', org: 'OFFICIAL MEMBERSHIP', greeting: 'hi bestie!', name: 'Zarina', footer: 'STAR', caption: 'CUTE ID', idLabel: 'NO. ', idNum: '0707', backText: 'MADE WITH LOVE · OFFICIAL', color: '#B69CFF', color2: '#FF8AC6', bgType: 'holo', gradAngle: 115, titleFont: 'Bungee', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'circle', radius: 48, showStar: true }, fields: [['bias:', 'Main Vocal'], ['joined:', '2026'], ['zodiac:', 'Libra']] },
+  tashkent: { name: 'Tashkent City', cat: 'modern', st: { layout: 'split', title: 'TOSHKENT', org: 'METRO · CITY PASS', greeting: 'resident', name: 'Javohir', footer: 'UZB', caption: '2026', idLabel: 'TSH ', idNum: '01-772', backText: 'TOSHKENT — TINCHLIK SHAHRI', color: '#0B2D48', color2: '#3BA99C', bgType: 'gradient', gradAngle: 145, titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 26, motif: 'humo' }, fields: [['district:', 'Yunusobod'], ['role:', 'Urban Architect'], ['status:', 'Active Pass']] },
+
+  uzbek: { name: 'Uzbek Art', cat: 'uzbek', st: { layout: 'band', title: 'IJODKOR ID', org: "O'ZBEKISTON · TOSHKENT", greeting: 'ismim...', name: 'Shaxnoza', footer: "SAN'AT", caption: 'RASMIY', idLabel: 'ID ', idNum: 'UZ-2026', backText: 'HUNARMANDLAR VA IJODKORLAR UCHUN', color: '#132257', color2: '#48CAE4', bgType: 'ornament', textMode: 'custom', textColor: '#F5EFE0', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Courier Prime', photoShape: 'ogee', radius: 32, motif: 'arch' }, fields: [['soha:', 'Grafika & Illyustratsiya'], ['shahar:', 'Toshkent'], ['yil:', '2026']] },
+  samarkand: { name: 'Samarkand', cat: 'uzbek', st: { layout: 'frame', title: 'SAMARKAND', org: 'REGISTON · MOZAIKA', greeting: 'sayohatchi / ijodkor', name: 'Amirbek', footer: 'REGISTON', caption: 'TILLA-KORI', idLabel: 'ID ', idNum: 'SM-1420', backText: 'SHARQ GAVHARI · SAMARQAND', color: '#12263F', color2: '#48CAE4', bgType: 'girih', textMode: 'custom', textColor: '#F5E3B3', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'ogee', radius: 26, motif: 'dome' }, fields: [['shahar:', 'Samarqand'], ['kasb:', "Me'mor & Dizayner"], ['yil:', '2026']] },
+  adras: { name: 'Xon-Atlas', cat: 'uzbek', st: { layout: 'split', title: 'XON-ATLAS', org: "MARG'ILON · IPAK", greeting: 'ismim...', name: 'Zulfiya', footer: 'ADRAS', caption: 'ABRBANDI', idLabel: 'NO. ', idNum: 'AD-0407', backText: "O'ZBEK MILLIY IPAK MATOSI", color: '#8E1E2C', color2: '#E9C46A', bgType: 'ikat', textMode: 'custom', textColor: '#FFF7E8', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 32, motif: 'paisley' }, fields: [['hudud:', "Farg'ona · Marg'ilon"], ['soha:', 'Liboslar Dizayneri'], ['kolleksiya:', 'Bahor 2026']] },
+  suzani: { name: 'Suzani', cat: 'uzbek', st: { layout: 'band', title: 'SUZANI ART', org: 'BUXORO · KASHTA', greeting: 'ustoz / hunarmand', name: 'Gulnora', footer: 'ANOR', caption: "QO'L ISHI", idLabel: 'SZ ', idNum: '1988-09', backText: 'BUXORO ANOR VA LOLA NAQSHLARI', color: '#7D1D2B', color2: '#E9B44C', bgType: 'suzani', textMode: 'custom', textColor: '#FDF3E1', titleFont: 'Bowlby One', nameFont: 'Caveat Brush', bodyFont: 'Special Elite', photoShape: 'ogee', radius: 34, motif: 'herb' }, fields: [['maktab:', 'Buxoro · Nurota'], ['naqsh:', 'Anor, lola, oftob'], ['yil:', '2026']] },
+  rishtan: { name: 'Rishtan', cat: 'uzbek', st: { layout: 'frame', title: 'RISHTAN', org: "FARG'ONA · KULOLCHILIK", greeting: 'usta kulol', name: 'Kamoliddin', footer: 'ISHKOR', caption: 'LYAGAN', idLabel: 'RS ', idNum: '2026-18', backText: "ISHKOR SIRLI SOPOL SAN'ATI", color: '#133C63', color2: '#2EC4B6', bgType: 'rishtan', textMode: 'custom', textColor: '#F4FBFC', titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'circle', radius: 34, motif: 'paisley' }, fields: [['ustaxona:', 'Rishton Kulollari'], ['texnika:', 'Ishkor · Kobalt'], ['tajriba:', '12 yil']] },
+  chust: { name: "Chust Do'ppi", cat: 'uzbek', st: { layout: 'split', title: "CHUST DO'PPI", org: 'NAMANGAN · MEROS', greeting: 'ismim...', name: 'Boburjon', footer: 'BODOM', caption: 'QALAMPIR', idLabel: 'CH ', idNum: '0016', backText: '16 MEHROB · QORA VA OQ IPAK', color: '#101014', color2: '#F8F8F8', bgType: 'doppi', textMode: 'custom', textColor: '#FFFFFF', titleFont: 'Anton', nameFont: 'Permanent Marker', bodyFont: 'Space Mono', photoFx: 'bw', photoContrast: 18, photoShape: 'ogee', radius: 22, motif: 'doppi4' }, fields: [['viloyat:', 'Namangan · Chust'], ['naqsh:', 'Bodom & qalampir'], ['ramz:', 'Poklik va himoya']] },
+  bukhara: { name: 'Buxoro', cat: 'uzbek', st: { layout: 'frame', title: 'BUXORO', org: 'POI KALON · TERRACOTTA', greeting: 'ijodkor', name: 'Sevara', footer: 'GOLD', caption: 'SILK ROAD', idLabel: 'BX ', idNum: '0711', backText: "QADIMIY BUXORO · IPAK YO'LI", color: '#A34828', color2: '#F2C97D', bgType: 'girih', textMode: 'custom', textColor: '#FFF4DE', titleFont: 'Rubik Mono One', nameFont: 'Mr Dafoe', bodyFont: 'Special Elite', photoShape: 'arch', radius: 28, motif: 'minaret' }, fields: [['shahar:', 'Buxoro'], ['uslub:', "Banna'i · Terracotta"], ['yil:', '2026']] },
+  choyxona: { name: 'Dasturxon', cat: 'uzbek', st: { layout: 'frame', title: 'OSH & CHOY', org: "O'ZBEK DASTURXONI", greeting: 'mehmonimiz...', name: 'Asadbek', footer: 'PAXTA', caption: 'SHIRIN CHOY', idLabel: 'UZ ', idNum: '100%', backText: "MEHMON — OTANGDEK ULUG'", color: '#0C2A96', color2: '#E9C46A', bgType: 'paisley', textMode: 'custom', textColor: '#FBF8F1', titleFont: 'Bowlby One', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'circle', radius: 34, motif: 'choynak' }, fields: [['taom:', 'Toshkent / Samarqand oshi'], ['ichimlik:', "Ko'k choy · piyola"], ['ramz:', 'Paxta gulli lagan']] },
+
+  temur: { name: 'Amir Temur', cat: 'history', st: { layout: 'frame', title: 'AMIR TEMUR', org: 'TEMURIYLAR SALTANATI · 1370', greeting: 'sohibqiron', name: 'Temur', footer: 'ADOLAT', caption: '1336–1405', idLabel: 'SM ', idNum: '1370', backText: 'KUCH — ADOLATDADIR', color: '#0E1B4A', color2: '#E9C46A', bgType: 'ornament', textMode: 'custom', textColor: '#F6E4B4', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'ogee', radius: 24, motif: 'temur' }, fields: [['davr:', '1370–1405'], ['poytaxt:', 'Samarqand'], ['shior:', 'Kuch — adolatdadir']] },
+  ulugbek: { name: "Mirzo Ulug'bek", cat: 'history', st: { layout: 'split', title: "ULUG'BEK", org: 'RASADXONA · 1428', greeting: 'buyuk munajjim', name: "Ulug'bek", footer: 'ZIJ', caption: '1394–1449', idLabel: 'AST ', idNum: '1428', backText: "ZIJI JADIDI KO'RAGONIY · 1018 YULDUZ", color: '#0B1638', color2: '#F0C75E', bgType: 'astro', textMode: 'custom', textColor: '#F9E7B2', titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Space Mono', photoShape: 'circle', radius: 28, motif: 'astrolabe' }, fields: [['asar:', "Ziji jadidi Ko'ragoniy"], ['yil hisobi:', '365 kun 6s 10d 8s'], ['markaz:', 'Samarqand rasadxonasi']] },
+  navoiy: { name: 'Alisher Navoiy', cat: 'history', st: { layout: 'frame', title: 'NAVOIY', org: 'HIROT · XV ASR · XAMSA', greeting: "g'azal mulkining sultoni", name: 'Navoiy', footer: 'XAMSA', caption: '1441–1501', idLabel: 'HR ', idNum: '1485', backText: "SO'Z MULKINING SULTONI · XAMSA", color: '#133C33', color2: '#E9C46A', bgType: 'islimi', textMode: 'custom', textColor: '#F7E7C0', titleFont: 'Bowlby One', nameFont: 'Mr Dafoe', bodyFont: 'Special Elite', photoShape: 'ogee', radius: 30, motif: 'book' }, fields: [['asar:', 'Xamsa (5 doston)'], ['til:', "Turkiy (o'zbek) adabiyoti"], ['markaz:', 'Hirot · XV asr']] },
+  xorazmiy: { name: 'Al-Xorazmiy', cat: 'history', st: { layout: 'split', title: 'XORAZMIY', org: 'BAYT UL-HIKMA · AL-JABR', greeting: 'buyuk matematik', name: 'Xorazmiy', footer: 'ALGEBRA', caption: '783–850', idLabel: 'ALG ', idNum: '0820', backText: 'ALGEBRA VA ALGORITM ASOSCHISI', color: '#142E4C', color2: '#D9A752', bgType: 'girih', textMode: 'custom', textColor: '#F6E7C8', titleFont: 'Rubik Mono One', nameFont: 'Caveat Brush', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 22, motif: 'compass' }, fields: [['fan:', 'Algebra & Algoritm'], ['asar:', 'Al-Jabr va-l-Muqobala'], ['vatan:', 'Xorazm (Xiva)']] },
+  ibnsino: { name: 'Ibn Sino', cat: 'history', st: { layout: 'band', title: 'IBN SINO', org: 'AFSHONA · BUXORO · 980', greeting: 'tabib va alloma', name: 'Ibn Sino', footer: 'TIB', caption: '980–1037', idLabel: 'MD ', idNum: '1025', backText: 'AL-QONUN FI-T-TIBB · TIBBIYOT OTASI', color: '#1F4B43', color2: '#E4C17B', bgType: 'suzani', textMode: 'custom', textColor: '#FAF2E1', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Special Elite', photoShape: 'arch', radius: 30, motif: 'herb' }, fields: [['asar:', 'Al-Qonun fi-t-Tibb'], ["tug'ilgan:", 'Afshona, Buxoro'], ['soha:', 'Tibbiyot & Falsafa']] },
+  beruniy: { name: 'Beruniy', cat: 'history', st: { layout: 'frame', title: 'BERUNIY', org: "XORAZM MA'MUN AKADEMIYASI", greeting: 'qomusiy alloma', name: 'Beruniy', footer: 'GLOBUS', caption: '973–1048', idLabel: 'XR ', idNum: '6371', backText: 'YER RADIUSINI HISOBLAGAN ALLOMA', color: '#0E3B52', color2: '#48CAE4', bgType: 'astro', textMode: 'custom', textColor: '#EAF8FC', titleFont: 'Archivo Black', nameFont: 'Mr Dafoe', bodyFont: 'Space Mono', photoShape: 'circle', radius: 28, motif: 'globe' }, fields: [['vatan:', 'Kat, Xorazm'], ['soha:', 'Astronomiya & Geografiya'], ['yutuq:', 'Yer radiusi (6371 km)']] },
+  bobur: { name: 'Bobur', cat: 'history', st: { layout: 'frame', title: 'BOBUR', org: 'ANDIJON · BOBURNOMA', greeting: 'shoir va sarkarda', name: 'Bobur', footer: '1483', caption: '1483–1530', idLabel: 'BB ', idNum: '1526', backText: "BOBURNOMA · FARG'ONA TOG'LARIDAN", color: '#5D1624', color2: '#E9C46A', bgType: 'islimi', textMode: 'custom', textColor: '#F9E6BC', titleFont: 'Anton', nameFont: 'Yellowtail', bodyFont: 'Special Elite', photoShape: 'ogee', radius: 26, motif: 'crown' }, fields: [['asar:', 'Boburnoma'], ['vatan:', "Andijon (Farg'ona)"], ['meros:', "She'riyat & Davlatchilik"]] },
+  manguberdi: { name: 'Manguberdi', cat: 'history', st: { layout: 'split', title: 'MANGUBERDI', org: 'XORAZMSHOHLAR · 1220', greeting: 'milliy qahramon', name: 'Jaloliddin', footer: 'JASORAT', caption: '1199–1231', idLabel: 'XR ', idNum: '1221', backText: 'VATAN UCHUN MARDONAVOR KURASH', color: '#2E1E1B', color2: '#D99B3D', bgType: 'ornament', textMode: 'custom', textColor: '#F7E1B5', titleFont: 'Anton', nameFont: 'Permanent Marker', bodyFont: 'Courier Prime', photoFx: 'bw', photoContrast: 20, photoShape: 'rounded', radius: 20, motif: 'crown' }, fields: [['davr:', '1199–1231'], ['sulola:', 'Xorazmshohlar'], ['ramz:', 'Jasorat va erkinlik']] },
+  buxoro_am: { name: 'Buxoro Amirligi', cat: 'history', st: { layout: 'split', title: 'BUXORO AMIRLIGI', org: "ARK QAL'ASI · 1756–1920", greeting: 'tarixiy meros', name: 'Buxoro', footer: 'ARK', caption: 'MINORAI KALON', idLabel: 'BX ', idNum: '1756', backText: "BUXORO AMIRLIGI · MINORAI KALON", color: '#422818', color2: '#E5B869', bgType: 'ornament', textMode: 'custom', textColor: '#FAE8C4', titleFont: 'Anton', nameFont: 'Mr Dafoe', bodyFont: 'Special Elite', photoShape: 'ogee', radius: 24, motif: 'minaret' }, fields: [['davr:', '1756–1920'], ['markaz:', "Ark qal'asi, Buxoro"], ['obida:', 'Minorai Kalon (1127)']] },
+  xiva_xon: { name: 'Xiva Xonligi', cat: 'history', st: { layout: 'frame', title: 'XIVA XONLIGI', org: "ICHAN QAL'A · 1511–1920", greeting: 'ochiq osmon muzeyi', name: 'Xiva', footer: 'KALTA', caption: "ICHAN QAL'A", idLabel: 'XV ', idNum: '1511', backText: "ICHAN QAL'A · XIVA XONLIGI MEROSI", color: '#0E5566', color2: '#64DFDF', bgType: 'rishtan', textMode: 'custom', textColor: '#F3FCFD', titleFont: 'Bowlby One', nameFont: 'Yellowtail', bodyFont: 'Courier Prime', photoShape: 'ogee', radius: 28, motif: 'dome' }, fields: [['davr:', '1511–1920'], ['markaz:', "Ichan Qal'a, Xiva"], ['obida:', 'Kalta Minor · Toshhovli']] },
+  qoqon_xon: { name: "Qo'qon Xonligi", cat: 'history', st: { layout: 'band', title: "QO'QON XONLIGI", org: "XUDOYORXON O'RDASI", greeting: "farg'ona vodiysi", name: "Qo'qon", footer: "O'RDA", caption: '1709–1876', idLabel: 'QK ', idNum: '1709', backText: "QO'QON XONLIGI · XUDOYORXON O'RDASI", color: '#0F1B70', color2: '#55A8E8', bgType: 'ikatBlue', textMode: 'custom', textColor: '#F7F3E9', titleFont: 'Archivo Black', nameFont: 'Caveat Brush', bodyFont: 'Space Mono', photoShape: 'rounded', radius: 28, motif: 'arch' }, fields: [['davr:', '1709–1876'], ['saroy:', "Xudoyorxon o'rdasi"], ['hudud:', "Farg'ona vodiysi"]] },
+  mustaqillik: { name: 'Mustaqillik', cat: 'history', st: { layout: 'split', title: 'MUSTAQILLIK', org: "O'ZBEKISTON · 1991", greeting: 'ozod yurt', name: 'Humo', footer: '1991', caption: 'BAXT QUSHI', idLabel: 'UZ ', idNum: '01.09.91', backText: "O'ZBEKISTON RESPUBLIKASI · 1991", color: '#0D1B21', color2: '#56CFE1', bgType: 'doppi', textMode: 'custom', textColor: '#F0F9FB', titleFont: 'Archivo Black', nameFont: 'Yellowtail', bodyFont: 'Space Mono', photoShape: 'arch', radius: 26, motif: 'humo' }, fields: [['sana:', '1991 · 1-sentabr'], ['poytaxt:', 'Toshkent'], ['ramz:', 'Humo — baxt va ozodlik']] }
 };
 const FIELD_PRESETS = {
   custom: ['label:', 'value'], phone: ['phone:', '+998 90 123 45 67'], email: ['email:', 'hello@mail.com'], city: ['city:', 'Tashkent'],
@@ -769,11 +815,15 @@ function ctext(g, text, x, y, font, color, maxW, o = {}) {
   if (o.stroke) { g.lineWidth = o.stroke; g.strokeStyle = o.strokeColor || '#111'; g.lineJoin = 'round'; g.strokeText(text, 0, 0); }
   g.fillText(text, 0, 0); g.restore();
 }
-function arcText(g, text, cx, cy, r, center, font, color) {
+function arcText(g, text, cx, cy, r, center, font, color, flip = false) {
   g.save(); g.font = font; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle';
   const chars = [...text], ws = chars.map(ch => g.measureText(ch).width + 1.5), tot = ws.reduce((a, b) => a + b, 0) / r;
-  let a = center - tot / 2;
-  chars.forEach((ch, i) => { const da = ws[i] / r; a += da / 2; g.save(); g.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r); g.rotate(a + Math.PI / 2); g.fillText(ch, 0, 0); g.restore(); a += da / 2; });
+  let a = flip ? center + tot / 2 : center - tot / 2;
+  chars.forEach((ch, i) => {
+    const da = ws[i] / r; a += flip ? -da / 2 : da / 2;
+    g.save(); g.translate(cx + Math.cos(a) * r, cy + Math.sin(a) * r); g.rotate(a + (flip ? -Math.PI / 2 : Math.PI / 2)); g.fillText(ch, 0, 0); g.restore();
+    a += flip ? -da / 2 : da / 2;
+  });
   g.restore();
 }
 function arcCircle(g, text, cx, cy, r, font, color) {
@@ -813,8 +863,547 @@ function drawIcon(g, type, cx, cy, s, color) {
     case 'clover':
       for (let k = 0; k < 4; k++) { g.save(); g.translate(cx, cy - s * .04); g.rotate(k * Math.PI / 2); heart(g, 0, -s * .19, s * .38, color); g.restore(); }
       g.lineWidth = s * .07; g.beginPath(); g.moveTo(cx, cy); g.quadraticCurveTo(cx + s * .08, cy + s * .3, cx + s * .2, cy + s * .46); g.stroke(); break;
+    case 'crescent':
+      g.beginPath(); g.arc(cx, cy, s * .42, 0, TAU); g.fill();
+      g.save(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(cx + s * .16, cy - s * .04, s * .35, 0, TAU); g.fill(); g.restore();
+      starPath(g, cx + s * .26, cy - s * .1, s * .15, s * .06, 5); g.fill(); break;
+    case 'humo':
+      g.lineWidth = Math.max(2, s * .045); g.beginPath();
+      g.moveTo(cx, cy + s * .44); g.lineTo(cx, cy - s * .16);
+      g.moveTo(cx, cy + s * .18); g.bezierCurveTo(cx - s * .54, cy + s * .04, cx - s * .52, cy - s * .4, cx - s * .1, cy - s * .48);
+      g.moveTo(cx, cy + s * .18); g.bezierCurveTo(cx + s * .54, cy + s * .04, cx + s * .52, cy - s * .4, cx + s * .1, cy - s * .48);
+      g.stroke();
+      g.beginPath(); g.ellipse(cx, cy + s * .06, s * .09, s * .22, 0, 0, TAU); g.fill();
+      g.beginPath(); g.arc(cx + s * .03, cy - s * .22, s * .065, 0, TAU); g.fill(); break;
+    case 'minaret':
+      poly([[-.18, .46], [-.11, -.26], [.11, -.26], [.18, .46]]);
+      poly([[-.19, -.26], [-.22, -.38], [.22, -.38], [.19, -.26]]);
+      g.beginPath(); g.arc(cx, cy - s * .38, s * .1, Math.PI, 0); g.fill();
+      g.fillRect(cx - s * .32, cy + s * .44, s * .64, s * .05); break;
+    case 'astrolabe':
+      g.lineWidth = Math.max(2, s * .065); g.beginPath(); g.arc(cx, cy + s * .05, s * .36, 0, TAU); g.stroke();
+      g.beginPath(); g.arc(cx, cy - s * .38, s * .09, 0, TAU); g.stroke();
+      g.lineWidth = Math.max(1.5, s * .045); g.beginPath(); g.moveTo(cx - s * .3, cy + s * .28); g.lineTo(cx + s * .3, cy - s * .18); g.stroke();
+      g.beginPath(); g.arc(cx, cy + s * .05, s * .08, 0, TAU); g.fill(); break;
+    case 'choynak':
+      g.beginPath(); g.arc(cx - s * .04, cy + s * .08, s * .28, 0, TAU); g.fill();
+      g.lineWidth = Math.max(2, s * .06); g.beginPath(); g.arc(cx - s * .32, cy + s * .08, s * .13, Math.PI * .5, Math.PI * 1.5); g.stroke();
+      g.beginPath(); g.moveTo(cx + s * .18, cy + s * .1); g.quadraticCurveTo(cx + s * .36, cy + s * .02, cx + s * .44, cy - s * .14); g.stroke();
+      g.beginPath(); g.arc(cx - s * .04, cy - s * .24, s * .07, 0, TAU); g.fill(); break;
+    case 'bodom':
+      g.beginPath(); g.moveTo(cx, cy - s * .44); g.bezierCurveTo(cx + s * .34, cy - s * .2, cx + s * .32, cy + s * .32, cx, cy + s * .44);
+      g.bezierCurveTo(cx - s * .26, cy + s * .28, cx - s * .24, cy - s * .1, cx - s * .06, cy - s * .24);
+      g.quadraticCurveTo(cx - s * .18, cy - s * .38, cx, cy - s * .44); g.closePath(); g.fill(); break;
+    case 'book':
+      g.lineWidth = Math.max(2, s * .06);
+      g.beginPath(); g.moveTo(cx, cy - s * .24); g.quadraticCurveTo(cx - s * .22, cy - s * .34, cx - s * .44, cy - s * .22); g.lineTo(cx - s * .44, cy + s * .28); g.quadraticCurveTo(cx - s * .22, cy + s * .18, cx, cy + s * .28);
+      g.quadraticCurveTo(cx + s * .22, cy + s * .18, cx + s * .44, cy + s * .28); g.lineTo(cx + s * .44, cy - s * .22); g.quadraticCurveTo(cx + s * .22, cy - s * .34, cx, cy - s * .24); g.closePath(); g.stroke();
+      g.beginPath(); g.moveTo(cx, cy - s * .24); g.lineTo(cx, cy + s * .28); g.stroke(); break;
+    case 'paxta':
+      [[0, -.18], [-.22, -.02], [.22, -.02], [-.14, .2], [.14, .2]].forEach(([x, y]) => { g.beginPath(); g.arc(cx + x * s, cy + y * s, s * .17, 0, TAU); g.fill(); });
+      g.lineWidth = Math.max(2, s * .06); g.beginPath(); g.moveTo(cx - s * .24, cy + s * .32); g.quadraticCurveTo(cx, cy + s * .44, cx + s * .24, cy + s * .32); g.stroke(); break;
   }
   g.restore();
+}
+
+/* =========================================================
+   UZBEK HERITAGE & HISTORICAL VECTOR ARTWORK
+   (inspired by user references: Timurid architecture, paisley,
+    Chust doppi, Minorai Kalon, Humo, Amir Temur, choynak, palov)
+   ========================================================= */
+function artTemur(g, cx, cy, s, cLight, cSil) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  // glowing full moon
+  const gr = g.createRadialGradient(0, -14, 10, 0, -14, 128);
+  gr.addColorStop(0, '#FFFFFF'); gr.addColorStop(.68, '#F6F0DF'); gr.addColorStop(.79, 'rgba(246,240,223,.35)'); gr.addColorStop(1, 'rgba(246,240,223,0)');
+  g.fillStyle = gr; g.beginPath(); g.arc(0, -14, 128, 0, TAU); g.fill();
+  g.fillStyle = '#FFFDF5'; g.beginPath(); g.arc(0, -14, 88, 0, TAU); g.fill();
+  // crisp silhouette of Amir Temur on rearing horse
+  g.fillStyle = cSil || '#11162B'; g.strokeStyle = cSil || '#11162B';
+  // pedestal base
+  g.beginPath(); g.moveTo(-76, 128); g.lineTo(-70, 92); g.lineTo(74, 92); g.lineTo(80, 128); g.closePath(); g.fill();
+  g.fillRect(-62, 82, 126, 14);
+  // horse body & legs
+  g.beginPath();
+  g.moveTo(-54, 42); // rump
+  g.quadraticCurveTo(-50, 8, -16, 4); // back
+  g.quadraticCurveTo(8, -2, 24, -18); // withers
+  g.bezierCurveTo(38, -32, 46, -54, 34, -64); // neck
+  g.quadraticCurveTo(44, -64, 52, -52); // crest/ears
+  g.lineTo(68, -28); // muzzle
+  g.lineTo(58, -22); // chin
+  g.quadraticCurveTo(48, -28, 42, -32);
+  g.quadraticCurveTo(44, -8, 34, 12); // chest
+  // raised front leg
+  g.lineTo(56, 20); g.lineTo(70, 48); g.lineTo(62, 52); g.lineTo(48, 28); g.lineTo(28, 26);
+  // planted front leg
+  g.lineTo(36, 84); g.lineTo(26, 84); g.lineTo(18, 38);
+  // belly
+  g.quadraticCurveTo(-8, 36, -24, 32);
+  // hind legs
+  g.lineTo(-34, 84); g.lineTo(-44, 84); g.lineTo(-36, 42);
+  g.lineTo(-56, 84); g.lineTo(-66, 84); g.lineTo(-54, 42);
+  g.closePath(); g.fill();
+  // horse flowing tail
+  g.beginPath(); g.moveTo(-52, 14); g.quadraticCurveTo(-82, 22, -74, 62); g.quadraticCurveTo(-60, 48, -50, 32); g.closePath(); g.fill();
+  // Amir Temur rider torso, crown & plume
+  g.beginPath(); g.moveTo(-16, 10); g.lineTo(-10, -40); g.lineTo(10, -40); g.lineTo(12, 12); g.closePath(); g.fill();
+  // head & crowned helmet with royal plume
+  g.beginPath(); g.arc(2, -50, 10, 0, TAU); g.fill();
+  g.beginPath(); g.moveTo(-8, -54); g.lineTo(-5, -67); g.lineTo(1, -63); g.lineTo(5, -68); g.lineTo(10, -54); g.closePath(); g.fill();
+  g.lineWidth = 2.6; g.beginPath(); g.moveTo(2, -66); g.quadraticCurveTo(-8, -76, -15, -72); g.stroke();
+  // outstretched commanding right arm
+  g.lineWidth = 7.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(6, -34); g.lineTo(42, -56); g.stroke();
+  // billowing cape
+  g.beginPath(); g.moveTo(-8, -36); g.quadraticCurveTo(-36, -42, -64, -28); g.lineTo(-58, -4); g.quadraticCurveTo(-32, -16, -8, -8); g.closePath(); g.fill();
+  // tiny stars flanking moon
+  g.fillStyle = cLight || '#E9C46A';
+  [[-96, -74, 6], [96, -56, 7], [-88, 20, 4], [92, 12, 5]].forEach(([x, y, r]) => { starPath(g, x, y, r, r * .32, 4); g.fill(); });
+  g.restore();
+}
+
+function artHumo(g, cx, cy, s, col) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  g.strokeStyle = col || '#F5F7FA'; g.fillStyle = col || '#F5F7FA'; g.lineCap = 'round'; g.lineJoin = 'round';
+  // monument pedestal curved columns & dotted grid
+  g.lineWidth = 2.8;
+  g.beginPath(); g.moveTo(-78, 126); g.quadraticCurveTo(-32, 64, -26, 22); g.lineTo(-26, 12); g.stroke();
+  g.beginPath(); g.moveTo(78, 126); g.quadraticCurveTo(32, 64, 26, 22); g.lineTo(26, 12); g.stroke();
+  g.beginPath(); g.moveTo(-64, 126); g.lineTo(0, 74); g.lineTo(64, 126); g.stroke();
+  g.globalAlpha *= .75;
+  for (let row = 0; row < 4; row++) for (let j = -row; j <= row; j++) {
+    g.beginPath(); g.arc(j * 9, 90 + row * 9, 1.8, 0, TAU); g.fill();
+  }
+  g.globalAlpha = 1;
+  // sweeping crescent wings
+  const wing = dir => {
+    g.save(); g.scale(dir, 1); g.lineWidth = 2.8;
+    g.beginPath();
+    g.moveTo(10, 12);
+    g.bezierCurveTo(66, -12, 76, -86, 14, -120);
+    g.bezierCurveTo(54, -84, 52, -26, 16, -24);
+    g.closePath(); g.stroke();
+    // stylized feather notches along outer curve
+    g.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const a = -0.25 + i * .22;
+      const x1 = 18 + Math.cos(a) * 34, y1 = -44 + Math.sin(a) * 44;
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x1 + 12 + (i % 2) * 5, y1 - 8); g.stroke();
+    }
+    g.restore();
+  };
+  wing(-1); wing(1);
+  // ornate bird body with horizontal cross-hatch bands
+  g.lineWidth = 2.8;
+  g.beginPath(); g.ellipse(0, -10, 16, 48, 0, 0, TAU); g.stroke();
+  g.save(); g.clip();
+  for (let y = -52; y < 38; y += 10) { g.lineWidth = 1.6; g.beginPath(); g.moveTo(-20, y); g.lineTo(20, y + 6); g.stroke(); }
+  g.restore();
+  // tail spike
+  g.beginPath(); g.moveTo(-5, 36); g.lineTo(0, 62); g.lineTo(5, 36); g.stroke();
+  // crested head & beak
+  g.beginPath(); g.arc(0, -64, 10, 0, TAU); g.stroke();
+  g.beginPath(); g.moveTo(9, -66); g.lineTo(21, -61); g.lineTo(9, -57); g.stroke();
+  g.beginPath(); g.moveTo(-2, -74); g.lineTo(-10, -84); g.lineTo(-1, -78); g.lineTo(4, -85); g.stroke();
+  g.restore();
+}
+
+function artMinaret(g, cx, cy, s, sand, ink) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const base = sand || '#F0C87E', shade = mix(base, '#8C521A', .35), ln = ink || '#6B3B12';
+  // ground line
+  g.strokeStyle = ln; g.lineWidth = 4; g.beginPath(); g.moveTo(-78, 128); g.lineTo(78, 128); g.stroke();
+  // tower body
+  g.beginPath(); g.moveTo(-42, 126); g.lineTo(-26, -64); g.lineTo(26, -64); g.lineTo(42, 126); g.closePath();
+  g.fillStyle = base; g.fill();
+  // right shadow half
+  g.save(); g.clip(); g.fillStyle = shade; g.beginPath(); g.moveTo(4, -66); g.lineTo(30, -66); g.lineTo(46, 128); g.lineTo(14, 128); g.closePath(); g.fill();
+  // horizontal decorative brickwork bands
+  g.strokeStyle = ln; g.lineWidth = 2.4;
+  [-36, 0, 36, 74, 106].forEach((y, i) => {
+    g.beginPath(); g.moveTo(-48, y); g.lineTo(48, y + (i % 2 ? 4 : -2)); g.stroke();
+    for (let x = -34; x < 34; x += 9) { g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, y + 2); g.lineTo(x - 3, y + 12); g.stroke(); }
+    g.lineWidth = 2.4;
+  });
+  g.restore();
+  g.strokeStyle = ln; g.lineWidth = 3.2;
+  g.beginPath(); g.moveTo(-42, 126); g.lineTo(-26, -64); g.lineTo(26, -64); g.lineTo(42, 126); g.stroke();
+  // flared muqarnas lantern crown
+  g.beginPath(); g.moveTo(-26, -64); g.quadraticCurveTo(-36, -78, -42, -96); g.lineTo(42, -96); g.quadraticCurveTo(36, -78, 26, -64); g.closePath();
+  g.fillStyle = base; g.fill(); g.stroke();
+  // arched windows
+  g.fillStyle = ln;
+  for (let i = -1.5; i <= 1.5; i++) {
+    const wx = i * 14; g.beginPath(); g.moveTo(wx - 4.5, -74); g.lineTo(wx - 4.5, -86); g.arc(wx, -86, 4.5, Math.PI, 0); g.lineTo(wx + 4.5, -74); g.closePath(); g.fill();
+  }
+  // cornice & domed finial
+  g.fillStyle = shade; g.beginPath(); g.moveTo(-46, -96); g.lineTo(-34, -108); g.lineTo(34, -108); g.lineTo(46, -96); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = base; g.beginPath(); g.moveTo(-14, -108); g.quadraticCurveTo(-12, -132, 0, -138); g.quadraticCurveTo(12, -132, 14, -108); g.closePath(); g.fill(); g.stroke();
+  g.restore();
+}
+
+function artDome(g, cx, cy, s, turq, gold, ink) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const tq = turq || '#47A3B8', dk = ink || '#102C4A', gd = gold || '#E9C46A';
+  // peshtoq lower facade
+  g.fillStyle = '#EFE9DD'; g.strokeStyle = dk; g.lineWidth = 3;
+  g.fillRect(-92, 40, 184, 88); g.strokeRect(-92, 40, 184, 88);
+  // cobalt epigraphic band
+  g.fillStyle = dk; g.fillRect(-72, 54, 144, 24);
+  g.strokeStyle = '#F8F4E8'; g.lineWidth = 2; g.setLineDash([7, 4]); g.beginPath(); g.moveTo(-64, 66); g.lineTo(64, 66); g.stroke(); g.setLineDash([]);
+  // pointed lower portal arch
+  g.fillStyle = mix(dk, '#000', .25); g.beginPath(); g.moveTo(-36, 128); g.lineTo(-36, 102); g.quadraticCurveTo(-30, 82, 0, 74); g.quadraticCurveTo(30, 82, 36, 102); g.lineTo(36, 128); g.closePath(); g.fill();
+  // drum with arched lattice windows
+  g.fillStyle = '#E6DFD2'; g.fillRect(-66, -4, 132, 44); g.strokeStyle = dk; g.lineWidth = 2.5; g.strokeRect(-66, -4, 132, 44);
+  for (let i = -3; i <= 3; i++) {
+    const x = i * 17; g.fillStyle = dk; g.beginPath(); g.moveTo(x - 5, 34); g.lineTo(x - 5, 10); g.arc(x, 10, 5, Math.PI, 0); g.lineTo(x + 5, 34); g.closePath(); g.fill();
+  }
+  // turquoise ribbed dome
+  g.beginPath();
+  g.moveTo(-68, -2);
+  g.bezierCurveTo(-84, -44, -64, -92, 0, -108);
+  g.bezierCurveTo(64, -92, 84, -44, 68, -2);
+  g.closePath();
+  const gr = g.createLinearGradient(-72, -60, 72, -20);
+  gr.addColorStop(0, mix(tq, '#fff', .28)); gr.addColorStop(.5, tq); gr.addColorStop(1, mix(tq, dk, .45));
+  g.fillStyle = gr; g.fill(); g.strokeStyle = dk; g.lineWidth = 2.5; g.stroke();
+  // vertical ribs
+  g.strokeStyle = gd; g.lineWidth = 1.8;
+  [-48, -28, -10, 10, 28, 48].forEach(rx => {
+    g.beginPath(); g.moveTo(0, -106); g.quadraticCurveTo(rx * 1.45, -62, rx * 1.25, -2); g.stroke();
+  });
+  // horizontal muqarnas band
+  g.fillStyle = dk; g.fillRect(-70, -6, 140, 8);
+  // golden spire finial (qubba)
+  g.strokeStyle = gd; g.fillStyle = gd; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(0, -106); g.lineTo(0, -142); g.stroke();
+  [-114, -124, -132].forEach((y, i) => { g.beginPath(); g.arc(0, y, 7 - i * 1.6, 0, TAU); g.fill(); });
+  g.restore();
+}
+
+function artChoynak(g, cx, cy, s, cobalt, gold) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const cb = cobalt || '#1B2D8A', gd = gold || '#E2BC57', wh = '#F7F5EE';
+  // tilted teapot (choynak)
+  g.save(); g.translate(-44, -22); g.rotate(.22);
+  // handle
+  g.strokeStyle = wh; g.lineWidth = 18; g.beginPath(); g.arc(-62, -16, 36, Math.PI * .35, Math.PI * 1.55); g.stroke();
+  g.strokeStyle = cb; g.lineWidth = 4; g.beginPath(); g.arc(-62, -16, 36, Math.PI * .35, Math.PI * 1.55); g.stroke();
+  // spout
+  g.fillStyle = wh; g.strokeStyle = gd; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(46, 10); g.quadraticCurveTo(78, 8, 104, 24); g.lineTo(100, 34); g.quadraticCurveTo(72, 26, 44, 30); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = gd; g.fillRect(94, 20, 10, 14);
+  // teapot body
+  g.fillStyle = cb; g.strokeStyle = wh; g.lineWidth = 7;
+  g.beginPath(); g.arc(0, 8, 56, 0, TAU); g.fill(); g.stroke();
+  // lid & gold knob
+  g.fillStyle = gd; g.beginPath(); g.ellipse(0, -48, 22, 9, 0, 0, TAU); g.fill();
+  g.beginPath(); g.arc(0, -56, 8, 0, TAU); g.fill();
+  // embroidered white paxta floral motif on body
+  g.strokeStyle = wh; g.fillStyle = wh; g.lineWidth = 3;
+  for (let i = 0; i < 4; i++) {
+    g.save(); g.translate(0, 8); g.rotate(i * Math.PI / 2);
+    g.beginPath(); g.moveTo(0, -14); g.bezierCurveTo(18, -28, 14, -44, 0, -46); g.bezierCurveTo(-14, -44, -18, -28, 0, -14); g.fill();
+    g.restore();
+  }
+  g.fillStyle = gd; g.beginPath(); g.arc(0, 8, 10, 0, TAU); g.fill();
+  g.restore();
+  // piyola tea bowl
+  g.save(); g.translate(58, 72);
+  g.fillStyle = cb; g.strokeStyle = wh; g.lineWidth = 6;
+  g.beginPath(); g.moveTo(-64, -22); g.bezierCurveTo(-60, 28, -32, 42, -22, 42); g.lineTo(22, 42); g.bezierCurveTo(32, 42, 60, 28, 64, -22); g.closePath(); g.fill(); g.stroke();
+  // gold rim & interior
+  g.fillStyle = wh; g.strokeStyle = gd; g.lineWidth = 4;
+  g.beginPath(); g.ellipse(0, -22, 64, 15, 0, 0, TAU); g.fill(); g.stroke();
+  // ornate white paxta scroll band on bowl
+  g.fillStyle = wh;
+  [-30, 0, 30].forEach(bx => { g.beginPath(); g.arc(bx, 10, 9, 0, TAU); g.fill(); g.fillStyle = gd; g.beginPath(); g.arc(bx, 10, 3.5, 0, TAU); g.fill(); g.fillStyle = wh; });
+  g.strokeStyle = gd; g.lineWidth = 3; g.beginPath(); g.moveTo(-24, 42); g.lineTo(24, 42); g.stroke();
+  g.restore();
+  g.restore();
+}
+
+function artPalov(g, cx, cy, s) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  // blue paxta ceramic lyagan plate
+  g.fillStyle = '#0E246E'; g.beginPath(); g.arc(0, 0, 128, 0, TAU); g.fill();
+  g.strokeStyle = '#F5F7FA'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 118, 0, TAU); g.stroke();
+  g.setLineDash([8, 8]); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 108, 0, TAU); g.stroke(); g.setLineDash([]);
+  // inner golden rice bed
+  const gr = g.createRadialGradient(-20, -20, 10, 0, 0, 98);
+  gr.addColorStop(0, '#F6D893'); gr.addColorStop(1, '#C48A3A');
+  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 96, 0, TAU); g.fill();
+  const r = rng(99);
+  // rice grains texture
+  for (let i = 0; i < 160; i++) {
+    const a = r() * TAU, rad = Math.sqrt(r()) * 88;
+    g.save(); g.translate(Math.cos(a) * rad, Math.sin(a) * rad); g.rotate(r() * Math.PI);
+    g.fillStyle = r() > .5 ? '#FFF3D1' : '#DFB262'; g.beginPath(); g.ellipse(0, 0, 5.5, 2.2, 0, 0, TAU); g.fill(); g.restore();
+  }
+  // julienned orange carrots
+  g.fillStyle = '#E86A17';
+  for (let i = 0; i < 36; i++) {
+    const a = r() * TAU, rad = Math.sqrt(r()) * 80;
+    g.save(); g.translate(Math.cos(a) * rad, Math.sin(a) * rad); g.rotate(r() * Math.PI);
+    g.fillRect(-10, -2, 20, 4.2); g.restore();
+  }
+  // seared beef chunks
+  g.fillStyle = '#5E2F1A';
+  [[-38, -22], [18, -42], [-24, 38], [40, 12], [-54, 10], [8, 48]].forEach(([mx, my], i) => {
+    g.save(); g.translate(mx, my); g.rotate(i); rr(g, -13, -10, 26, 20, 7); g.fill(); g.fillStyle = '#7A4024'; rr(g, -8, -7, 14, 9, 4); g.fill(); g.fillStyle = '#5E2F1A'; g.restore();
+  });
+  // two whole roasted garlic heads
+  [[-10, -14], [24, -18]].forEach(([gx, gy]) => {
+    g.fillStyle = '#EAD7B7'; g.strokeStyle = '#9E7B4F'; g.lineWidth = 2; g.beginPath(); g.arc(gx, gy, 18, 0, TAU); g.fill(); g.stroke();
+    for (let i = 0; i < 6; i++) { const a = i * TAU / 6; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(a) * 16, gy + Math.sin(a) * 16); g.stroke(); }
+    g.fillStyle = '#B89566'; g.beginPath(); g.arc(gx, gy, 4, 0, TAU); g.fill();
+  });
+  // red chili pepper
+  g.fillStyle = '#D62828'; g.beginPath(); g.moveTo(14, 18); g.quadraticCurveTo(44, 24, 62, 50); g.quadraticCurveTo(36, 40, 10, 26); g.closePath(); g.fill();
+  g.fillStyle = '#2D6A4F'; g.fillRect(6, 16, 8, 8);
+  g.restore();
+}
+
+function artBodom4(g, cx, cy, s, col) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const c = col || '#FFFFFF'; g.strokeStyle = c; g.fillStyle = c;
+  for (let i = 0; i < 4; i++) {
+    g.save(); g.rotate(i * Math.PI / 2); g.translate(0, -64);
+    g.lineWidth = 4;
+    g.beginPath();
+    g.moveTo(-66, 20);
+    g.bezierCurveTo(-18, 22, 10, 42, 42, 34);
+    g.bezierCurveTo(64, 28, 66, -12, 36, -18);
+    g.bezierCurveTo(2, -24, -22, 4, -66, 20);
+    g.closePath(); g.stroke();
+    g.lineWidth = 1.8;
+    // inner floral wheel & lines
+    g.beginPath(); g.arc(36, 10, 14, 0, TAU); g.stroke();
+    for (let j = 0; j < 8; j++) { const a = j * TAU / 8; g.beginPath(); g.moveTo(36, 10); g.lineTo(36 + Math.cos(a) * 12, 10 + Math.sin(a) * 12); g.stroke(); }
+    g.beginPath(); g.arc(10, 14, 7, 0, TAU); g.stroke();
+    g.beginPath(); g.moveTo(-16, 18); g.lineTo(2, 18); g.moveTo(-12, 12); g.lineTo(4, 12); g.stroke();
+    starPath(g, -28, 17, 6, 2, 6); g.fill();
+    g.restore();
+  }
+  g.restore();
+}
+
+function artPaisley(g, cx, cy, s, col) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const c = col || '#0C2A96'; g.fillStyle = c; g.strokeStyle = c;
+  // scalloped teardrop dots around outer rim
+  const pts = [];
+  for (let i = 0; i < 28; i++) {
+    const t = i / 28 * TAU;
+    const x = Math.sin(t) * 58 + Math.pow(Math.max(0, Math.cos(t)), 2) * 0 + (t > Math.PI ? Math.pow((t - Math.PI) / Math.PI, 2) * 32 : 0);
+    const y = -Math.cos(t) * 86;
+    pts.push([x, y]);
+  }
+  pts.forEach(([px, py]) => { g.beginPath(); g.arc(px, py, 5.2, 0, TAU); g.fill(); });
+  // main paisley teardrop body
+  g.lineWidth = 4;
+  g.beginPath();
+  g.moveTo(0, -76);
+  g.bezierCurveTo(64, -40, 62, 46, 8, 78);
+  g.bezierCurveTo(-40, 96, -54, 48, -32, 12);
+  g.bezierCurveTo(-18, -12, -26, -52, 0, -76);
+  g.closePath(); g.stroke();
+  // inner dotted paisley ring
+  g.lineWidth = 2.4; g.setLineDash([4, 6]);
+  g.beginPath();
+  g.moveTo(2, -56);
+  g.bezierCurveTo(44, -26, 40, 32, 4, 54);
+  g.bezierCurveTo(-24, 64, -34, 30, -18, 6);
+  g.bezierCurveTo(-8, -12, -16, -38, 2, -56);
+  g.closePath(); g.stroke(); g.setLineDash([]);
+  // internal rosette
+  for (let i = 0; i < 8; i++) {
+    g.save(); g.translate(4, 10); g.rotate(i * TAU / 8);
+    g.beginPath(); g.ellipse(0, -18, 5, 11, 0, 0, TAU); g.fill(); g.restore();
+  }
+  // top crown tuft
+  g.beginPath(); g.moveTo(0, -82); g.lineTo(-16, -108); g.lineTo(-5, -96); g.lineTo(0, -118); g.lineTo(5, -96); g.lineTo(16, -108); g.closePath(); g.fill();
+  g.restore();
+}
+
+function artArch(g, cx, cy, s, turq, cobalt, gold, brick) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const cb = cobalt || '#123A6B', tq = turq || '#2EC4B6', gd = gold || '#E9C46A', br = brick || '#C27D48';
+  // outer majolica rectangular portal
+  g.fillStyle = cb; g.fillRect(-92, -122, 184, 244);
+  g.strokeStyle = gd; g.lineWidth = 4; g.strokeRect(-86, -116, 172, 232);
+  // spandrel turquoise rosette dots
+  g.fillStyle = tq;
+  [[-66, -96], [66, -96], [-48, -82], [48, -82]].forEach(([x, y]) => { starPath(g, x, y, 10, 4, 6); g.fill(); });
+  // inner pointed arch recess
+  g.beginPath(); g.moveTo(-66, 116); g.lineTo(-66, -18); g.bezierCurveTo(-66, -66, -24, -84, 0, -102); g.bezierCurveTo(24, -84, 66, -66, 66, -18); g.lineTo(66, 116); g.closePath();
+  g.fillStyle = br; g.fill(); g.strokeStyle = tq; g.lineWidth = 5; g.stroke();
+  // geometric panjara lattice window
+  g.fillStyle = '#0E243B'; g.beginPath(); g.moveTo(-26, 20); g.lineTo(-26, -20); g.quadraticCurveTo(-20, -40, 0, -50); g.quadraticCurveTo(20, -40, 26, -20); g.lineTo(26, 20); g.closePath(); g.fill();
+  g.strokeStyle = tq; g.lineWidth = 1.6;
+  for (let y = -42; y <= 14; y += 14) { g.beginPath(); g.moveTo(-24, y); g.lineTo(24, y); g.stroke(); }
+  for (let x = -16; x <= 16; x += 16) { g.beginPath(); g.moveTo(x, -46); g.lineTo(x, 20); g.stroke(); }
+  // carved wooden double door
+  g.fillStyle = '#7C4B27'; g.strokeStyle = gd; g.lineWidth = 2.5; g.fillRect(-30, 44, 60, 72); g.strokeRect(-30, 44, 60, 72);
+  g.beginPath(); g.moveTo(0, 44); g.lineTo(0, 116); g.stroke();
+  g.restore();
+}
+
+function artAstrolabe(g, cx, cy, s, gold, accent) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const gd = gold || '#E9C46A', ac = accent || '#48CAE4';
+  g.strokeStyle = gd; g.fillStyle = gd;
+  // suspension throne & ring
+  g.lineWidth = 5; g.beginPath(); g.arc(0, -118, 14, 0, TAU); g.stroke();
+  g.beginPath(); g.moveTo(-28, -94); g.quadraticCurveTo(0, -118, 28, -94); g.closePath(); g.stroke();
+  // graduated outer brass ring
+  g.lineWidth = 7; g.beginPath(); g.arc(0, 8, 102, 0, TAU); g.stroke();
+  g.lineWidth = 2; g.beginPath(); g.arc(0, 8, 86, 0, TAU); g.stroke();
+  for (let i = 0; i < 36; i++) {
+    const a = i * TAU / 36; g.beginPath(); g.moveTo(Math.cos(a) * 86, 8 + Math.sin(a) * 86); g.lineTo(Math.cos(a) * (i % 3 ? 95 : 102), 8 + Math.sin(a) * (i % 3 ? 95 : 102)); g.stroke();
+  }
+  // meridian / ecliptic offset rings
+  g.strokeStyle = ac; g.lineWidth = 2.4;
+  g.beginPath(); g.arc(0, -18, 56, 0, TAU); g.stroke();
+  g.beginPath(); g.arc(0, 26, 48, 0, TAU); g.stroke();
+  // crosshairs & alidade sight bar
+  g.strokeStyle = gd; g.lineWidth = 2; g.beginPath(); g.moveTo(-84, 8); g.lineTo(84, 8); g.moveTo(0, -76); g.lineTo(0, 92); g.stroke();
+  g.lineWidth = 5; g.beginPath(); g.moveTo(-78, 52); g.lineTo(78, -36); g.stroke();
+  g.fillStyle = gd; g.beginPath(); g.arc(0, 8, 10, 0, TAU); g.fill();
+  g.restore();
+}
+
+function artBook(g, cx, cy, s, gold, cream) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const gd = gold || '#E9C46A', cr = cream || '#F6E8C6';
+  // ornate open Xamsa manuscript book
+  g.fillStyle = cr; g.strokeStyle = gd; g.lineWidth = 5;
+  g.beginPath();
+  g.moveTo(0, -54); g.quadraticCurveTo(-56, -78, -112, -52); g.lineTo(-112, 68); g.quadraticCurveTo(-56, 46, 0, 74);
+  g.quadraticCurveTo(56, 46, 112, 68); g.lineTo(112, -52); g.quadraticCurveTo(56, -78, 0, -54); g.closePath(); g.fill(); g.stroke();
+  g.lineWidth = 3; g.beginPath(); g.moveTo(0, -54); g.lineTo(0, 74); g.stroke();
+  // gilded miniature lavha borders + script lines
+  [-56, 56].forEach(px => {
+    g.strokeStyle = gd; g.lineWidth = 2; g.strokeRect(px - 38, -38, 76, 86);
+    g.strokeStyle = 'rgba(20,60,50,.55)'; g.lineWidth = 2.4;
+    for (let y = -20; y <= 34; y += 12) { g.beginPath(); g.moveTo(px - 28, y); g.lineTo(px + 28, y); g.stroke(); }
+  });
+  // golden crescent crown above book
+  starPath(g, 0, -90, 20, 8, 8); g.fillStyle = gd; g.fill();
+  // diagonal reed pen (qalam)
+  g.save(); g.translate(46, -12); g.rotate(.58);
+  g.fillStyle = gd; g.fillRect(-5, -80, 10, 146);
+  g.beginPath(); g.moveTo(-5, 66); g.lineTo(0, 88); g.lineTo(5, 66); g.closePath(); g.fill();
+  g.restore();
+  g.restore();
+}
+
+function artCompass(g, cx, cy, s, gold, accent) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const gd = gold || '#D9A752', ac = accent || '#48CAE4';
+  g.strokeStyle = ac; g.lineWidth = 2.4;
+  g.beginPath(); g.arc(0, 6, 98, 0, TAU); g.stroke();
+  g.strokeStyle = gd; g.lineWidth = 3.2;
+  g.strokeRect(-62, -56, 124, 124);
+  g.save(); g.translate(0, 6); g.rotate(Math.PI / 4); g.strokeRect(-62, -62, 124, 124); g.restore();
+  // drafting compass legs
+  g.lineWidth = 7; g.lineCap = 'round';
+  g.beginPath(); g.moveTo(0, -104); g.lineTo(-48, 88); g.moveTo(0, -104); g.lineTo(48, 88); g.stroke();
+  g.beginPath(); g.arc(0, -104, 12, 0, TAU); g.fillStyle = gd; g.fill();
+  g.restore();
+}
+
+function artGlobe(g, cx, cy, s, turq, gold) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const tq = turq || '#48CAE4', gd = gold || '#E9C46A';
+  g.strokeStyle = gd; g.lineWidth = 5;
+  g.beginPath(); g.arc(0, -12, 92, 0, TAU); g.stroke();
+  // tilted sphere + meridians
+  g.save(); g.translate(0, -12); g.rotate(-.28);
+  g.strokeStyle = tq; g.lineWidth = 3.5; g.beginPath(); g.arc(0, 0, 74, 0, TAU); g.stroke();
+  g.lineWidth = 2;
+  [-48, -24, 0, 24, 48].forEach(yy => { const rx = Math.sqrt(Math.max(0, 74 * 74 - yy * yy)); g.beginPath(); g.ellipse(0, yy, rx, rx * .18, 0, 0, TAU); g.stroke(); });
+  [.32, .68].forEach(f => { g.beginPath(); g.ellipse(0, 0, 74 * f, 74, 0, 0, TAU); g.stroke(); });
+  // tilted ecliptic belt
+  g.strokeStyle = gd; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 0, 88, 22, .45, 0, TAU); g.stroke();
+  g.restore();
+  // pedestal base
+  g.strokeStyle = gd; g.lineWidth = 6; g.beginPath(); g.moveTo(0, 80); g.lineTo(0, 118); g.moveTo(-48, 118); g.lineTo(48, 118); g.stroke();
+  g.restore();
+}
+
+function artHerb(g, cx, cy, s, gold, accent) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const gd = gold || '#E9C46A', ac = accent || '#E07A5F';
+  // quatrefoil cartouche border
+  g.strokeStyle = gd; g.lineWidth = 4;
+  g.beginPath();
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; g.arc(Math.cos(a) * 44, Math.sin(a) * 44, 58, a - .9, a + .9); }
+  g.closePath(); g.stroke();
+  // pomegranate (anor) symbol of life & healing
+  g.fillStyle = ac; g.strokeStyle = gd; g.lineWidth = 3;
+  g.beginPath(); g.arc(0, 12, 42, 0, TAU); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(-16, -24); g.lineTo(-24, -52); g.lineTo(-6, -38); g.lineTo(0, -56); g.lineTo(6, -38); g.lineTo(24, -52); g.lineTo(16, -24); g.closePath(); g.fill(); g.stroke();
+  // glowing seed cluster
+  g.fillStyle = gd; [[0, 12], [-14, 2], [14, 2], [-12, 24], [12, 24], [0, 32]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); });
+  // symmetric leaves
+  g.fillStyle = '#52B788';
+  [-1, 1].forEach(d => { g.beginPath(); g.ellipse(d * 60, 42, 26, 11, d * -.6, 0, TAU); g.fill(); });
+  g.restore();
+}
+
+function artCrown(g, cx, cy, s, gold, accent) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const gd = gold || '#E9C46A', ac = accent || '#E8E4DA';
+  // crossed curved sabers (qilich)
+  g.strokeStyle = ac; g.lineWidth = 7; g.lineCap = 'round';
+  [-1, 1].forEach(d => {
+    g.beginPath(); g.moveTo(d * -88, 92); g.quadraticCurveTo(0, 26, d * 88, -32); g.stroke();
+    g.strokeStyle = gd; g.lineWidth = 5; g.beginPath(); g.moveTo(d * -74, 62); g.lineTo(d * -54, 88); g.stroke();
+    g.strokeStyle = ac; g.lineWidth = 7;
+  });
+  // Timurid domed crown
+  g.fillStyle = gd; g.strokeStyle = gd; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(-58, 12); g.lineTo(-68, -42); g.lineTo(-32, -16); g.lineTo(0, -64); g.lineTo(32, -16); g.lineTo(68, -42); g.lineTo(58, 12); g.closePath(); g.fill();
+  g.fillRect(-58, 18, 116, 14);
+  starPath(g, 0, -90, 18, 7, 8); g.fill();
+  g.restore();
+}
+
+function artPaxta(g, cx, cy, s, cobalt, gold) {
+  g.save(); g.translate(cx, cy); const k = s / 300; g.scale(k, k);
+  const cb = cobalt || '#123A8C', gd = gold || '#E9C46A';
+  g.fillStyle = '#FFFFFF'; g.strokeStyle = cb; g.lineWidth = 5;
+  [[0, -32, 42], [-42, -6, 38], [42, -6, 38], [-24, 34, 36], [24, 34, 36]].forEach(([x, y, r]) => { g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.stroke(); });
+  g.fillStyle = cb;
+  g.beginPath(); g.moveTo(-56, 54); g.quadraticCurveTo(-20, 86, 0, 56); g.quadraticCurveTo(20, 86, 56, 54); g.quadraticCurveTo(32, 108, 0, 96); g.quadraticCurveTo(-32, 108, -56, 54); g.closePath(); g.fill();
+  g.strokeStyle = gd; g.lineWidth = 4; g.beginPath(); g.moveTo(0, 96); g.lineTo(0, 124); g.stroke();
+  g.restore();
+}
+
+function drawMotif(ctx, id, cx, cy, s, alpha = .34) {
+  if (!id || id === 'none') return;
+  const c2 = st.color2, tc = textColor();
+  ctx.save(); ctx.globalAlpha = alpha;
+  switch (id) {
+    case 'temur': artTemur(ctx, cx, cy, s, c2, mix(st.color, '#000', .45)); break;
+    case 'humo': artHumo(ctx, cx, cy, s, tc); break;
+    case 'minaret': artMinaret(ctx, cx, cy, s, mix(c2, '#F4D18B', .4), mix(st.color, '#000', .4)); break;
+    case 'dome': artDome(ctx, cx, cy, s, mix(c2, '#48B5C4', .5), '#E9C46A', mix(st.color, '#000', .35)); break;
+    case 'arch': artArch(ctx, cx, cy, s, '#2EC4B6', mix(st.color, '#0D2C59', .45), '#E9C46A', '#BA7642'); break;
+    case 'choynak': artChoynak(ctx, cx, cy, s, '#1B2D8A', '#E9C46A'); break;
+    case 'palov': artPalov(ctx, cx, cy, s); break;
+    case 'doppi4': artBodom4(ctx, cx, cy, s, c2); break;
+    case 'paisley': artPaisley(ctx, cx, cy, s, c2); break;
+    case 'astrolabe': artAstrolabe(ctx, cx, cy, s, c2, '#48CAE4'); break;
+    case 'book': artBook(ctx, cx, cy, s, c2, '#F6E8C6'); break;
+    case 'compass': artCompass(ctx, cx, cy, s, c2, '#48CAE4'); break;
+    case 'globe': artGlobe(ctx, cx, cy, s, c2, '#E9C46A'); break;
+    case 'herb': artHerb(ctx, cx, cy, s, c2, '#E07A5F'); break;
+    case 'crown': artCrown(ctx, cx, cy, s, c2, tc); break;
+    case 'paxta': artPaxta(ctx, cx, cy, s, '#123A8C', c2); break;
+  }
+  ctx.restore();
 }
 
 /* ---------- shaped sticker renderer ---------- */
@@ -987,6 +1576,102 @@ const STK = {
     ctext(g, 'my name is', w / 2, 134, 'bold 30px "Courier Prime"', '#fff', 400);
     ctext(g, 'artist', w / 2, 272, '110px "Mr Dafoe"', '#111', 440);
     gloss(g, w, h); g.restore(); return c;
+  },
+  // ---- 15 new Uzbek heritage & historical stickers ----
+  temur() {
+    const { c, g } = sBase('#0F1D4A');
+    artTemur(g, SC, SC - 12, 340, '#E9C46A', '#11162B');
+    arcText(g, 'AMIR TEMUR • 1370', SC, SC, 210, Math.PI / 2, '28px "Archivo Black"', '#F6E4B4', true);
+    return sFinish(c, g);
+  },
+  humo() {
+    const { c, g } = sBase('#111C21');
+    g.strokeStyle = '#56CFE1'; g.lineWidth = 6; g.beginPath(); g.arc(SC, SC, 224, 0, TAU); g.stroke();
+    artHumo(g, SC, SC + 4, 340, '#FFFFFF');
+    return sFinish(c, g);
+  },
+  minaret() {
+    const { c, g } = sBase('#FAF2E2');
+    g.strokeStyle = '#A34828'; g.lineWidth = 10; g.beginPath(); g.arc(SC, SC, 224, 0, TAU); g.stroke();
+    artMinaret(g, SC, SC - 12, 315, '#F0C87E', '#6B3B12');
+    arcText(g, 'BUXORO • MINORAI KALON', SC, SC, 198, Math.PI / 2, '24px "Archivo Black"', '#6B3B12', true);
+    return sFinish(c, g);
+  },
+  samdome() {
+    const { c, g } = sBase('#12263F');
+    g.strokeStyle = '#E9C46A'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 224, 0, TAU); g.stroke();
+    artDome(g, SC, SC - 14, 315, '#48CAE4', '#E9C46A', '#102C4A');
+    arcText(g, 'SAMARQAND', SC, SC, 200, Math.PI / 2, '32px "Archivo Black"', '#F5E3B3', true);
+    return sFinish(c, g);
+  },
+  choynak() {
+    const { c, g } = sBase('#F7F5EE');
+    g.strokeStyle = '#1B2D8A'; g.lineWidth = 10; g.beginPath(); g.arc(SC, SC, 224, 0, TAU); g.stroke();
+    artChoynak(g, SC, SC + 6, 360, '#1B2D8A', '#E2BC57');
+    return sFinish(c, g);
+  },
+  palov() {
+    const { c, g } = sBase('#F7F5EE');
+    artPalov(g, SC, SC, 460);
+    return sFinish(c, g);
+  },
+  ulugbek() {
+    const { c, g } = sBase('#0B1638');
+    g.strokeStyle = '#F0C75E'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke();
+    artAstrolabe(g, SC, SC - 16, 300, '#F0C75E', '#48CAE4');
+    arcText(g, "ULUG'BEK • 1428", SC, SC, 198, Math.PI / 2, '26px "Archivo Black"', '#F9E7B2', true);
+    return sFinish(c, g);
+  },
+  navoiy() {
+    const { c, g } = sBase('#133C33');
+    g.strokeStyle = '#E9C46A'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke();
+    artBook(g, SC, SC - 16, 300, '#E9C46A', '#F6E8C6');
+    arcText(g, 'NAVOIY • XAMSA', SC, SC, 198, Math.PI / 2, '26px "Archivo Black"', '#F7E7C0', true);
+    return sFinish(c, g);
+  },
+  xorazmiy() {
+    const { c, g } = sBase('#142E4C');
+    g.strokeStyle = '#D9A752'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke();
+    artCompass(g, SC, SC - 18, 290, '#D9A752', '#48CAE4');
+    arcText(g, 'AL-XORAZMIY', SC, SC, 198, Math.PI / 2, '28px "Archivo Black"', '#F6E7C8', true);
+    return sFinish(c, g);
+  },
+  ibnsino() {
+    const { c, g } = sBase('#1F4B43');
+    g.strokeStyle = '#E4C17B'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke();
+    artHerb(g, SC, SC - 16, 300, '#E4C17B', '#E07A5F');
+    arcText(g, 'IBN SINO • 980', SC, SC, 198, Math.PI / 2, '26px "Archivo Black"', '#FAF2E1', true);
+    return sFinish(c, g);
+  },
+  beruniy() {
+    const { c, g } = sBase('#0E3B52');
+    g.strokeStyle = '#48CAE4'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke();
+    artGlobe(g, SC, SC - 16, 290, '#48CAE4', '#E9C46A');
+    arcText(g, 'BERUNIY • 973', SC, SC, 198, Math.PI / 2, '26px "Archivo Black"', '#EAF8FC', true);
+    return sFinish(c, g);
+  },
+  doppi4() {
+    const { c, g } = sBase('#08080A');
+    g.strokeStyle = '#fff'; g.setLineDash([12, 10]); g.lineWidth = 5; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke(); g.setLineDash([]);
+    artBodom4(g, SC, SC, 390, '#FFFFFF');
+    return sFinish(c, g);
+  },
+  bpaisley() {
+    const { c, g } = sBase('#FFFFFF');
+    g.strokeStyle = '#0C2A96'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke();
+    artPaisley(g, SC, SC + 6, 360, '#0C2A96');
+    return sFinish(c, g);
+  },
+  paxta() {
+    const { c, g } = sBase('#0C2A96');
+    g.strokeStyle = '#E9C46A'; g.lineWidth = 8; g.beginPath(); g.arc(SC, SC, 222, 0, TAU); g.stroke();
+    artPaxta(g, SC, SC - 4, 330, '#123A8C', '#E9C46A');
+    return sFinish(c, g);
+  },
+  regarch() {
+    const { c, g } = sBase('#EFE6D2');
+    artArch(g, SC, SC, 360, '#2EC4B6', '#123A6B', '#E9C46A', '#BA7642');
+    return sFinish(c, g);
   }
 };
 const PACK = [
@@ -1000,7 +1685,12 @@ const PACK = [
   ['ijodkor', 'Ijodkor', () => renderSticker({ shape: 'burst', bg: '#7B4DFF', color: '#fff', text1: 'IJODKOR', font: 'Archivo Black', icon: 'sparkle', iconColor: '#FFD21F' }), 'burst'],
   ['omad', 'Omad', () => renderSticker({ shape: 'circle', bg: '#1E8A4C', color: '#fff', text1: 'OMAD', font: 'Bungee', icon: 'clover', iconColor: '#B8F03A', border: 'white' })],
   ['salom', 'Salom', () => renderSticker({ shape: 'label', bg: '#FFD21F', color: '#111', text1: 'SALOM!', text2: 'yaxshimisiz?', font: 'Rubik Mono One' }), 'label'],
-  ['toshkent', 'Toshkent', STK.toshkent], ['nametag', 'Name tag', STK.nametag, 'label']
+  ['toshkent', 'Toshkent', STK.toshkent], ['nametag', 'Name tag', STK.nametag, 'label'],
+  ['temur', 'Amir Temur', STK.temur], ['humo', 'Humo', STK.humo], ['minaret', 'Minorai Kalon', STK.minaret],
+  ['samdome', 'Samarqand', STK.samdome], ['choynak', 'Choynak', STK.choynak], ['palov', 'Osh / Palov', STK.palov],
+  ['ulugbek', "Ulug'bek", STK.ulugbek], ['navoiy', 'Navoiy', STK.navoiy], ['xorazmiy', 'Xorazmiy', STK.xorazmiy],
+  ['ibnsino', 'Ibn Sino', STK.ibnsino], ['beruniy', 'Beruniy', STK.beruniy], ['doppi4', "Do'ppi Bodom", STK.doppi4],
+  ['bpaisley', 'Blue Paisley', STK.bpaisley], ['paxta', 'Paxta', STK.paxta], ['regarch', 'Registon Arch', STK.regarch]
 ];
 
 function thumbOf(c) { const s = 150 / Math.max(c.width, c.height), t = mkCanvas(c.width * s, c.height * s); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); return t.toDataURL('image/png'); }
@@ -1200,6 +1890,11 @@ function paintBg(ctx) {
     case 'suzani': drawSuzani(ctx, c1, c2); break;
     case 'rishtan': drawRishtan(ctx, c1, c2); break;
     case 'doppi': drawDoppi(ctx, c1, c2); break;
+    case 'ikatBlue': drawIkatBlue(ctx, c1, c2); break;
+    case 'ornament': drawOrnament(ctx, c1, c2); break;
+    case 'paisley': drawPaisleyBg(ctx, c1, c2); break;
+    case 'islimi': drawIslimi(ctx, c1, c2); break;
+    case 'astro': drawAstro(ctx, c1, c2); break;
   }
 }
 
@@ -1402,12 +2097,149 @@ function drawDoppi(ctx, c1, c2) {
   };
   archRow(H - 18, 1, .34);
   archRow(18, -1, .2);
-  // signature curved pepper / almond (qalampir & bodom) motifs
-  drawBodom(W * .88, H * .25, 52, -.45, .3);
-  drawBodom(W * .91, H * .74, 46, .55, .28);
-  drawBodom(W * .56, H * .17, 34, -.65, .18);
-  drawBodom(W * .16, H * .22, 42, .4, .2);
-  drawBodom(W * .42, H * .82, 36, -.35, .18);
+  // signature 4-part Chust doppi bodom cluster + side accents
+  artBodom4(ctx, W * .86, H * .34, 150, c2);
+  ctx.globalAlpha = .2;
+  drawBodom(W * .91, H * .76, 44, .55, .26);
+  drawBodom(W * .56, H * .17, 32, -.65, .18);
+  drawBodom(W * .16, H * .22, 38, .4, .18);
+  ctx.restore();
+}
+
+function drawIkatBlue(ctx, c1, c2) {
+  // blue-and-ivory Adras/Ikat silk inspired by user reference image #12
+  const src = mkCanvas(W, H), g = src.getContext('2d');
+  const ivory = '#F3EFE4', deep = mix(c1, '#08124D', .35), sky = c2, aqua = mix(c2, '#A7D8F5', .45);
+  g.fillStyle = ivory; g.fillRect(0, 0, W, H);
+  const colW = 148, rowH = 196;
+  for (let cx = 0; cx < W + colW; cx += colW) {
+    const col = Math.round(cx / colW);
+    for (let cy = (col % 2) * (rowH / 2) - rowH; cy < H + rowH; cy += rowH) {
+      // bold indigo diamond chevron frame
+      g.fillStyle = deep;
+      g.beginPath(); g.moveTo(cx, cy - rowH * .54); g.lineTo(cx + colW * .52, cy); g.lineTo(cx, cy + rowH * .54); g.lineTo(cx - colW * .52, cy); g.closePath(); g.fill();
+      // inner ivory cutout medallion
+      g.fillStyle = ivory;
+      g.beginPath(); g.moveTo(cx, cy - rowH * .33); g.bezierCurveTo(cx + colW * .32, cy - rowH * .14, cx + colW * .32, cy + rowH * .14, cx, cy + rowH * .33); g.bezierCurveTo(cx - colW * .32, cy + rowH * .14, cx - colW * .32, cy - rowH * .14, cx, cy - rowH * .33); g.closePath(); g.fill();
+      // central sky & cobalt drop
+      g.fillStyle = sky; g.beginPath(); g.moveTo(cx, cy - rowH * .17); g.quadraticCurveTo(cx + 22, cy + 4, cx, cy + 28); g.quadraticCurveTo(cx - 22, cy + 4, cx, cy - rowH * .17); g.fill();
+      // flanking peacock/ram-horn curls
+      g.fillStyle = deep;
+      [-1, 1].forEach(d => { g.beginPath(); g.arc(cx + d * colW * .26, cy - rowH * .24, 15, 0, TAU); g.fill(); g.fillStyle = aqua; g.beginPath(); g.arc(cx + d * colW * .26, cy - rowH * .24, 6, 0, TAU); g.fill(); g.fillStyle = deep; });
+    }
+  }
+  const r = rng(41), strip = 4;
+  ctx.save(); ctx.fillStyle = deep; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = .58;
+  for (let x = 0; x < W; x += strip) {
+    const dy = Math.round(Math.sin(x * .24) * 16 + (r() - .5) * 20);
+    ctx.drawImage(src, x, 0, strip, H, x, dy, strip, H);
+    if (dy > 0) ctx.drawImage(src, x, H - dy, strip, dy, x, 0, strip, dy);
+    if (dy < 0) ctx.drawImage(src, x, 0, strip, -dy, x, H + dy, strip, -dy);
+  }
+  ctx.restore();
+  ctx.save(); ctx.fillStyle = c1; ctx.globalAlpha = .48; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+
+function drawOrnament(ctx, c1, c2) {
+  // Architectural ornament tile grid inspired by user image #1
+  ctx.save(); ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = c2; ctx.lineWidth = 1.9;
+  const step = 128;
+  const motifs = [
+    // quatrefoil cartouche
+    (g, s) => { g.beginPath(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; g.arc(Math.cos(a) * s * .22, Math.sin(a) * s * .22, s * .28, a - .85, a + .85); } g.closePath(); g.stroke(); },
+    // 8-point Rub el Hizb star
+    (g, s) => { g.strokeRect(-s * .3, -s * .3, s * .6, s * .6); g.save(); g.rotate(Math.PI / 4); g.strokeRect(-s * .3, -s * .3, s * .6, s * .6); g.restore(); },
+    // 8-petal circular rosette
+    (g, s) => { g.beginPath(); g.arc(0, 0, s * .4, 0, TAU); g.stroke(); for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * TAU / 8); g.beginPath(); g.ellipse(0, -s * .2, s * .07, s * .18, 0, 0, TAU); g.stroke(); g.restore(); } },
+    // hexagonal honeycomb panjara
+    (g, s) => { for (let i = 0; i < 6; i++) { const a = i * TAU / 6, x = Math.cos(a) * s * .2, y = Math.sin(a) * s * .2; g.beginPath(); for (let j = 0; j < 6; j++) { const b = j * TAU / 6; j ? g.lineTo(x + Math.cos(b) * s * .15, y + Math.sin(b) * s * .15) : g.moveTo(x + Math.cos(b) * s * .15, y + Math.sin(b) * s * .15); } g.closePath(); g.stroke(); } },
+    // scalloped ogee arch tile
+    (g, s) => { g.beginPath(); g.moveTo(0, -s * .42); g.bezierCurveTo(s * .34, -s * .24, s * .36, s * .18, 0, s * .42); g.bezierCurveTo(-s * .36, s * .18, -s * .34, -s * .24, 0, -s * .42); g.stroke(); g.beginPath(); g.arc(0, 0, s * .12, 0, TAU); g.stroke(); },
+    // lotus palmette fan
+    (g, s) => { [-.5, -.25, 0, .25, .5].forEach(a => { g.save(); g.rotate(a); g.beginPath(); g.moveTo(0, s * .26); g.quadraticCurveTo(s * .1, -s * .04, 0, -s * .36); g.quadraticCurveTo(-s * .1, -s * .04, 0, s * .26); g.stroke(); g.restore(); }); }
+  ];
+  let idx = 0;
+  for (let row = 0; row <= Math.ceil(H / step); row++) {
+    for (let col = 0; col <= Math.ceil(W / step); col++) {
+      ctx.save(); ctx.translate(col * step + 56, row * step + 54);
+      ctx.globalAlpha = .16 + ((row + col) % 2) * .06;
+      motifs[(idx++) % motifs.length](ctx, 84);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function drawPaisleyBg(ctx, c1, c2) {
+  // Repeating cobalt/gold bodom paisley pattern inspired by user image #2
+  ctx.save(); ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+  const stepX = 164, stepY = 178;
+  for (let row = 0; row <= Math.ceil(H / stepY) + 1; row++) {
+    for (let col = 0; col <= Math.ceil(W / stepX) + 1; col++) {
+      const cx = col * stepX + (row % 2 ? stepX / 2 : 0), cy = row * stepY;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(((row + col) % 2 ? .28 : -.28));
+      ctx.globalAlpha = .2;
+      artPaisley(ctx, 0, 0, 128, c2);
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+}
+
+function drawIslimi(ctx, c1, c2) {
+  // Flowing illuminated manuscript floral vine (tezhip) inspired by Navoiy / Bobur era
+  ctx.save(); ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = c2; ctx.fillStyle = c2;
+  // graceful golden border corners & swirling tendrils
+  ctx.globalAlpha = .22; ctx.lineWidth = 2.2;
+  const step = 160;
+  for (let y = 0; y <= H + step; y += step) {
+    for (let x = 0; x <= W + step; x += step) {
+      ctx.save(); ctx.translate(x, y);
+      for (let i = 0; i < 4; i++) {
+        ctx.save(); ctx.rotate(i * Math.PI / 2);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(38, -22, 62, -52, 80, 0); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(46, -24, 14, 5, -.6, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      starPath(ctx, 0, 0, 14, 6, 8); ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.globalAlpha = .16; ctx.lineWidth = 1.6;
+  ctx.setLineDash([6, 8]); rr(ctx, 48, 48, W - 96, H - 96, Math.max(8, st.radius - 20)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+}
+
+function drawAstro(ctx, c1, c2) {
+  // Mirzo Ulug'bek & Beruniy celestial observatory star-chart pattern
+  ctx.save(); ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+  const cx = W * .68, cy = H * .46;
+  // subtle celestial degree wheel & meridian arcs
+  ctx.strokeStyle = c2; ctx.lineWidth = 1.4;
+  [120, 210, 300, 410, 520].forEach((r, i) => {
+    ctx.globalAlpha = i % 2 ? .12 : .2;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke();
+  });
+  ctx.globalAlpha = .14;
+  for (let i = 0; i < 24; i++) {
+    const a = i * TAU / 24;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * 120, cy + Math.sin(a) * 120); ctx.lineTo(cx + Math.cos(a) * 520, cy + Math.sin(a) * 520); ctx.stroke();
+  }
+  // glowing constellations & stars
+  const r = rng(1428), pts = [];
+  ctx.fillStyle = c2;
+  for (let i = 0; i < 90; i++) {
+    const x = r() * W, y = r() * H, sr = .9 + r() * 2.8;
+    ctx.globalAlpha = .25 + r() * .55;
+    if (sr > 2.8) { starPath(ctx, x, y, sr * 2.5, sr * .7, 4); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(x, y, sr, 0, TAU); ctx.fill(); }
+    if (i < 16) pts.push([x, y]);
+  }
+  ctx.globalAlpha = .18; ctx.lineWidth = 1;
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
   ctx.restore();
 }
 
@@ -1529,6 +2361,13 @@ function drawFrame(ctx, fr, color, stubX, stubY) {
   if (stubY) { ctx.beginPath(); ctx.moveTo(fr.x + 8, stubY); ctx.lineTo(fr.x + fr.w - 8, stubY); ctx.stroke(); }
   ctx.restore();
 }
+function motifSpot() {
+  const v = st.orientation === 'v', ly = st.layout;
+  if (ly === 'split') return v ? { x: 505, y: 455, s: 175, a: .44 } : { x: 842, y: 448, s: 215, a: .36 };
+  if (ly === 'frame') return v ? { x: 520, y: 425, s: 145, a: .46 } : { x: 540, y: 266, s: 185, a: .6 };
+  if (ly === 'band') return v ? { x: 515, y: 430, s: 160, a: .44 } : { x: 844, y: 386, s: 215, a: .38 };
+  return v ? { x: 515, y: 400, s: 175, a: .42 } : { x: 535, y: 452, s: 220, a: .42 };
+}
 function paintFront(ctx, s, preview) {
   const L = getLayout(), tc = textColor(), bt = bandText(), fam = bodyFamily();
   const col = sp => sp && sp.onBand ? bt : tc;
@@ -1537,6 +2376,7 @@ function paintFront(ctx, s, preview) {
   if (L.sideBand) { ctx.fillStyle = bandColor(); ctx.fillRect(L.sideBand.x, L.sideBand.y, L.sideBand.w, L.sideBand.h); }
   if (L.band) { ctx.fillStyle = bandColor(); ctx.fillRect(0, L.band.y, W, L.band.h); }
   if (L.footBand) { ctx.fillStyle = bandColor(); ctx.fillRect(0, L.footBand.y, W, L.footBand.h); }
+  if (st.motif && st.motif !== 'none') { const sp = motifSpot(); drawMotif(ctx, st.motif, sp.x, sp.y, sp.s, sp.a); }
   if (L.frame) drawFrame(ctx, L.frame, tc, L.stubX, L.stubY);
   if (st.grain) drawGrain(ctx);
   ctx.textBaseline = 'alphabetic';
@@ -1561,6 +2401,7 @@ function paintBack(ctx, s) {
   if (st.showGrunge) drawGrunge(ctx, ink);
   if (B.sideBand) { ctx.fillStyle = bandColor(); ctx.fillRect(B.sideBand.x, B.sideBand.y, B.sideBand.w, B.sideBand.h); }
   if (B.footBand) { ctx.fillStyle = bandColor(); ctx.fillRect(0, B.footBand.y, W, B.footBand.h); }
+  if (st.motif && st.motif !== 'none') drawMotif(ctx, st.motif, W * .78, H * .42, Math.min(W, H) * .48, .24);
   if (B.frame) drawFrame(ctx, B.frame, tc);
   if (st.grain) drawGrain(ctx);
   ctx.textBaseline = 'alphabetic';
@@ -2098,15 +2939,22 @@ function applyTemplate(id) {
   fields = t.fields.map(([l, v]) => ({ id: fid++, label: l, value: v }));
   renderFields(); changed(); toast(t.name + ' template applied · Ctrl+Z to undo');
 }
+let tplCat = 'all';
 function buildTemplateGrid() {
   const grid = $('#tplGrid'); grid.innerHTML = '';
   for (const id in TEMPLATES) {
     const t = TEMPLATES[id];
     const src = withState(() => { Object.assign(st, TEMPLATE_BASE, t.st, { orientation: 'h' }); fields = t.fields.map(([l, v]) => ({ label: l, value: v })); placed = []; photoImg = null; }, () => renderCard('front', .3).toDataURL('image/png'));
-    const b = document.createElement('button'); b.className = 'tpl'; b.dataset.id = id;
+    const b = document.createElement('button'); b.className = 'tpl'; b.dataset.id = id; b.dataset.cat = t.cat || 'modern';
     b.innerHTML = `<img alt=""><span>${t.name}</span>`; b.querySelector('img').src = src;
     b.onclick = () => applyTemplate(id); grid.appendChild(b);
   }
+  filterTemplates(tplCat);
+}
+function filterTemplates(cat) {
+  tplCat = cat;
+  $$('#tplCats button').forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
+  $$('#tplGrid .tpl').forEach(b => b.style.display = (cat === 'all' || b.dataset.cat === cat) ? '' : 'none');
 }
 function setOrientation(v) {
   if (v === st.orientation) return;
@@ -2237,6 +3085,7 @@ function setupUI() {
     $$('.tab').forEach(x => x.classList.toggle('active', x === t));
     $$('.pane').forEach(p => p.classList.toggle('active', p.dataset.pane === t.dataset.tab));
   });
+  $$('#tplCats button').forEach(b => b.onclick = () => filterTemplates(b.dataset.cat));
   $$('[data-key]').forEach(el => {
     const k = el.dataset.key;
     const h = () => {
@@ -2442,7 +3291,7 @@ async function init() {
   const ld = $('#loading'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 300);
   document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', draw);
 }
-window.__idc = { get st() { return st; }, set st(v) { st = v; }, get fields() { return fields; }, applyTemplate, setOrientation, renderMockup, composeImage, animScene, animFaces, renderSticker, changed, draw, addItem, get placed() { return placed; }, refreshQR, loadScript, CDN, parseCSV, batch, renderBatchList, runBatch, cardJPEG, buildPDF };
+window.__idc = { get st() { return st; }, set st(v) { st = v; }, get fields() { return fields; }, applyTemplate, setOrientation, renderMockup, composeImage, animScene, animFaces, renderSticker, changed, draw, addItem, get placed() { return placed; }, refreshQR, loadScript, CDN, parseCSV, batch, renderBatchList, runBatch, cardJPEG, buildPDF, libMap, filterTemplates };
 init();
 })();
 </script>
